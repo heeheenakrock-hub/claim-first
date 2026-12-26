@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 질문 카드 — 내 걱정은 AI 질문 7개에 있을까? | 청구부터 묻는다</title>
+<meta name="description" content="내 걱정(청구 거절·갱신·해지·약관·설계사·민원)을 고르면 GenRank.com이 AI에게 묻는 보험 질문 7개 중 직접 묻는 질문이 몇 개인지 보여 주고, 고른 보험사의 공시 수치와 체크리스트를 카드 이미지로 저장합니다. 입력은 브라우저에만 저장됩니다. 출처: GenRank.com">
+<meta name="theme-color" content="#FAF8F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23A8362A'/%3E%3Ctext x='32' y='45' font-family='Noto Serif CJK KR, serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23FBF7EF'%3E%E8%AB%8B%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://heeheenakrock-hub.github.io/claim-first/card.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="청구부터 묻는다 (CLAIM FIRST)">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내 질문 카드 — 내 걱정은 AI 질문 7개에 있을까? | 청구부터 묻는다">
+<meta property="og:description" content="내 걱정(청구 거절·갱신·해지·약관·설계사·민원)을 고르면 GenRank.com이 AI에게 묻는 보험 질문 7개 중 직접 묻는 질문이 몇 개인지 보여 주고, 고른 보험사의 공시 수치와 체크리스트를 카드 이미지로 저장합니다. 입력은 브라우저에만 저장됩니다. 출처: GenRank.com">
+<meta property="og:url" content="https://heeheenakrock-hub.github.io/claim-first/card.html">
+<meta property="og:image" content="https://heeheenakrock-hub.github.io/claim-first/assets/og/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 질문 카드 — 내 걱정은 AI 질문 7개에 있을까? | 청구부터 묻는다">
+<meta name="twitter:description" content="내 걱정(청구 거절·갱신·해지·약관·설계사·민원)을 고르면 GenRank.com이 AI에게 묻는 보험 질문 7개 중 직접 묻는 질문이 몇 개인지 보여 주고, 고른 보험사의 공시 수치와 체크리스트를 카드 이미지로 저장합니다. 입력은 브라우저에만 저장됩니다. 출처: GenRank.com">
+<meta name="twitter:image" content="https://heeheenakrock-hub.github.io/claim-first/assets/og/og-card.png">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="masthead wrap">
+  <div class="masthead-top">
+    <a class="brand" href="index.html" aria-label="청구부터 묻는다 홈">
+      <span class="brand-seal" aria-hidden="true">請</span>
+      <span class="brand-name">청구부터 묻는다</span>
+      <span class="brand-sub">Claim First</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#questions">질문 7</a>
+      <a href="index.html#insurers">보험사 10</a>
+      <a href="compare.html">2사 대조</a>
+      <a href="card.html" aria-current="page">내 질문 카드</a>
+    </nav>
+  </div>
+  <div class="dateline">
+    <span><b>GenRank.com</b> 보험 · 에디션 2026-52 · 2026년 12월 20일 측정 · 방법론 v7.2</span>
+    <span><b>손해보험협회 공시</b> 부지급률 2026년 상반기 · 민원 2026년 3분기 · <span class="mode" id="modeChip">저장된 스냅샷</span></span>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <header class="page-head">
+    <p class="kicker">내 질문 카드 · 브라우저에만 저장</p>
+    <h1 class="display">내 걱정은,<br>AI에게 묻는 질문 7개에 있을까?</h1>
+    <p>내 걱정을 고르면 GenRank.com이 AI에게 묻는 보험 질문 7개 중 그 걱정을 직접 묻는 질문이 몇 개인지 보여 줍니다. 원하는 보험사를 고르면 AI 추천 순위와 손해보험협회 공시 수치를 한 장의 카드로 묶어 드립니다. 입력은 서버로 보내지 않고 이 브라우저(localStorage)에만 저장됩니다.</p>
+  </header>
+  <div class="card-grid">
+    <form class="card-form" id="cardForm" onsubmit="return false">
+      <h3>1 · 내 걱정은?</h3>
+      <div class="qset" role="radiogroup" aria-label="내 걱정"><label class="qopt"><input type="radio" name="worry" value="claim" checked><span class="box" aria-hidden="true"></span><span><span class="qt">보험금 청구가 거절될까 봐</span><span class="qd">청구를 했는데 부지급·감액 통지를 받을까 걱정된다 · 가장 직접 묻는 질문이 있어요</span></span></label><label class="qopt"><input type="radio" name="worry" value="renewal"><span class="box" aria-hidden="true"></span><span><span class="qt">갱신 때 보험료가 오를까 봐</span><span class="qd">갱신 주기와 인상 폭을 미리 알고 싶다 · AI 질문에는 없어요</span></span></label><label class="qopt"><input type="radio" name="worry" value="surrender"><span class="box" aria-hidden="true"></span><span><span class="qt">해지하면 돌려받을 게 적을까 봐</span><span class="qd">해약환급금과 감액완납을 따져 보고 싶다 · AI 질문에는 없어요</span></span></label><label class="qopt"><input type="radio" name="worry" value="terms"><span class="box" aria-hidden="true"></span><span><span class="qt">약관이 어려워 못 알아볼까 봐</span><span class="qd">면책·대기기간·청구 서류를 확인하고 싶다 · AI 질문에는 없어요</span></span></label><label class="qopt"><input type="radio" name="worry" value="agent"><span class="box" aria-hidden="true"></span><span><span class="qt">설계사 말만 믿게 될까 봐</span><span class="qd">권유한 상품과 설명이 약관과 같은지 확인하고 싶다 · AI 질문에는 없어요</span></span></label><label class="qopt"><input type="radio" name="worry" value="complaint"><span class="box" aria-hidden="true"></span><span><span class="qt">가입 후 민원·불만이 생길까 봐</span><span class="qd">회사별 민원 흐름을 미리 보고 싶다 · AI 질문에는 없어요</span></span></label></div>
+      <div class="grp">
+        <h3>2 · 관심 있는 보험사 (선택)</h3>
+        <div class="field" style="margin-top:10px">
+          <label for="sel-ins">보험사</label>
+          <select id="sel-ins"><option value="">고르지 않음</option><option value="hyundai-marine">현대해상 — 손해보험사 · 종합 1위</option><option value="samsung-fire">삼성화재 — 손해보험사 · 종합 2위</option><option value="kb-insurance" selected>KB손보 — 손해보험사 · 종합 3위</option><option value="db-insurance">DB손해보험 — 손해보험사 · 종합 4위</option><option value="samsung-life">삼성생명 — 생명보험사 · 종합 5위</option><option value="hanwha-life">한화생명 — 생명보험사 · 종합 6위</option><option value="meritz-fire">메리츠화재 — 손해보험사 · 종합 7위</option><option value="kyobo-life">교보생명 — 생명보험사 · 종합 8위</option><option value="bohumdamoa">보험다모아 — 보험 비교 플랫폼 · 종합 9위</option><option value="kakaopay-insurance">카카오페이손해보험 — 손해보험사 · 종합 10위</option></select>
+        </div>
+      </div>
+      <div class="card-result" id="cardResult" aria-live="polite"></div>
+    </form>
+    <aside class="canvas-side" aria-label="공유 카드">
+      <div class="canvas-frame">
+        <canvas id="shareCanvas" width="1080" height="1350" role="img" aria-label="내 질문 카드 이미지 미리보기"></canvas>
+      </div>
+      <div class="canvas-actions">
+        <button class="btn btn-sm" type="button" id="btnDownload">카드 이미지 저장 (PNG)</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btnCopy">카드 문구 복사</button>
+      </div>
+      <p class="status" id="cardStatus"></p>
+      <p class="tiny">카드에는 ‘출처: GenRank.com’과 손해보험협회 공시 기준이 함께 들어갑니다. 질문을 제안하고 싶다면 <a href="https://www.genrank.com/ko-kr/proposals" rel="noopener" target="_blank">GenRank.com 질문 제안 페이지 →</a></p>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-credit">출처: GenRank.com</p>
+        <p>손해보험협회 소비자포털 공개 공시 · <a href="https://consumer.knia.or.kr/m/disclosure/item/07.do" rel="noopener" target="_blank">보험금 부지급률·청구 후 해지비율</a> · <a href="https://kpub.knia.or.kr/etcb/CivilCount.knia" rel="noopener" target="_blank">민원건수</a> · <a href="https://consumer.knia.or.kr/m/disclosure/item/08.do" rel="noopener" target="_blank">보험금 지급기간</a></p>
+        <div class="footer-links">
+          <a href="https://www.genrank.com/ko-kr/c/services-financial-insurance" rel="noopener" target="_blank">GenRank.com 보험 카테고리</a>
+          <a href="https://www.genrank.com/ko-kr/contest" rel="noopener" target="_blank">GenRank.com 개발·영상 공모전 2027</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-note">GenRank.com 점수는 AI 서비스들이 브랜드를 얼마나 자주·앞에서 언급했는지를 합산한 값입니다. 품질이나 판매 순위가 아니며, AI 답변은 사실과 다를 수 있습니다(GenRank.com 안내). 이 서비스는 AI 추천을 손해보험협회 공시와 나란히 놓고 볼 뿐, 어느 보험사를 추천하거나 순위를 매기지 않습니다.</p>
+        <p class="footer-note">부지급률은 직전 3개 회계연도의 신계약 중 해당 반기에 청구·심사가 완료된 건 기준입니다. 회사별 수치는 상품 구성이 달라 단순 비교로 지급 성향을 판단하기에는 한계가 있습니다.</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>청구부터 묻는다 · CLAIM FIRST · 2026-12-25 빌드</span>
+      <span>GenRank.com 데이터 이용약관에 따른 출처 표기: Source: GenRank.com</span>
+    </div>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="data/genrank_snapshot.js"></script>
+<script src="data/knia_disclosure.js"></script>
+<script src="data/genrank_adapter.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

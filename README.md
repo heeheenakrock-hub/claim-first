@@ -1,0 +1,202 @@
+# 청구부터 묻는다 / CLAIM FIRST
+
+> AI가 고른 보험사, 청구는 잘해 줬을까?
+
+| | |
+|---|---|
+| 라이브 데모 | <https://heeheenakrock-hub.github.io/claim-first/> |
+| 소스 저장소 | <https://github.com/heeheenakrock-hub/claim-first> |
+| 출품 | GenRank.com 개발·영상 공모전 2027 · 개발 트랙 · **참가 번호 0765** |
+| 라이브 데이터 기준일 | **2026-12-26 (KST)** GenRank.com API v2 라이브 호출로 갱신 · 에디션 **2026-52** (2026-12-20 측정) · 방법론 **v7.2** |
+| 공시 데이터 기준일 | 2026-12-25 (KST) 손해보험협회 소비자포털 공개 공시 열람 |
+
+GenRank.com이 AI 6곳에 물어 매주 매기는 **보험 카테고리 추천 순위**를, 손해보험협회가 공개한
+**보험금 부지급률·청구 후 해지비율·민원건수·지급기간**과 나란히 놓고 되묻는 웹앱입니다.
+순위를 다시 보여 주는 대시보드가 아니라, "AI 1위"와 "공시 수치"를 같은 자리에 놓고 차이와 한계를 함께 보여 줍니다.
+
+- 모든 화면 하단에 **`출처: GenRank.com`** 표기
+- AI 추천 순위는 품질·판매 순위가 아니며, 이 서비스는 어떤 보험사도 추천하거나 순위를 매기지 않습니다.
+- 정적 사이트(HTML·CSS·JS·JSON)만으로 동작합니다. API 키는 저장소·화면 어디에도 들어 있지 않습니다.
+
+---
+
+## 1. 화면 5개
+
+| 화면 | 주소 | 내용 |
+|---|---|---|
+| 홈 | `/index.html` | 첫 화면 한 줄 · 발견(보험 질문 7개 중 청구 질문은 1개) · 질문 7카드(카드마다 AI 1위와 공시 배지) · 보험사 10곳 · 데이터와 한계 |
+| 질문 상세 | `/q/{slug}.html` (7개) | AI 상위 10곳(점수·언급 답변·신뢰구간) → 그 회사들의 공시 수치 표 → **AI 1위 vs 공시 갭**(분포 위 점 + 문장) → AI가 인용한 출처·AI별 답변 → 최근 4주 추이 |
+| 보험사 상세 | `/insurer/{id}.html` (10개) | AI 추천 프로필(9주 추이·질문별 순위·AI 서비스별 언급) 옆에 공시 지표(부지급률·해지비율·민원·지급기간)와 분포 위 위치 |
+| 2사 대조 | `/compare.html?a=…&b=…` | 두 회사의 "AI가 말한 것 / 공시가 말한 것"을 표로 나란히, 차이(A−B)와 기준·출처 링크 |
+| 내 질문 카드 | `/card.html` | 내 걱정을 고르면 "AI 질문 7개 중 직접 묻는 질문이 몇 개인지" + 보험사 공시 + 체크리스트 → PNG 카드 저장·문구 복사 (입력은 localStorage에만) |
+
+질문 페이지 주소는 GenRank.com 실제 질문 슬러그를 그대로 씁니다.
+
+| # | 질문 | 주소 |
+|---|---|---|
+| 01 | 자동차 보험에 가장 좋은 보험사는? | `/q/insurance-providers-auto-coverage-ko.html` |
+| 02 | 암보험 가입하기 좋은 보험사 어디야? | `/q/financial-insurance-best-general.html` |
+| 03 | 어린이보험 잘 되어 있는 보험사 추천해 줘 | `/q/financial-insurance-best-general-2.html` |
+| 04 | 보험금 청구 빠르고 잘 주는 보험사 어디야? | `/q/financial-insurance-best-general-3.html` |
+| 05 | 종신보험 들기 좋은 생명보험사 어디야? | `/q/financial-insurance-best-general-4.html` |
+| 06 | 해외여행자보험 잘 되어 있는 보험사 추천해 줘 | `/q/financial-insurance-best-general-5.html` |
+| 07 | 가장 신뢰받는 보험사는 어디인가? | `/q/trusted-insurance-companies-ko.html` |
+
+---
+
+## 2. 데이터
+
+### GenRank.com — 에디션 2026-52 · 2026-12-20 측정 · 방법론 v7.2 (API v2 라이브 확인)
+
+`data/genrank_snapshot.json` — **2026-12-26 11:44 (KST) `scripts/fetch_genrank.py` 가 GenRank.com API v2 를
+직접 호출해 갱신**(32회 호출, `meta.api_verified=true`). 응답 헤더 `X-RateLimit-Limit: 30`(개발 트랙 키 한도) 확인.
+
+- 카테고리: 보험 (`services-financial-insurance`) · 측정 중 질문 7개 · 브랜드 80곳(상위 50곳 공개)
+- 측정 패널: ChatGPT(GPT-6 Luna) 25% · 네이버 AI 브리핑 23% · Claude(Claude Haiku 5.5) 19% · Gemini(Gemini 3.5 Flash-Lite) 16% · 구글 AI 개요 9% · 네이버 AI탭 8%
+- 질문별 상위 10곳의 점수·언급 답변(24개 중)·95% 신뢰구간, AI별 답변(모델·가중치·브랜드·인용 도메인), 인용 출처 유형
+- 카테고리 순위 50곳(1위 현대해상 317.2 … 10위 카카오페이손해보험 65.5), 최근 9주(2026-44~52) 상위 10곳 추이, 보험사 10곳의 엔티티 ID·9주 추이·질문별 순위
+- 청구 질문(AI 1위 KB손보 55.7±7.9)의 최근 4주 추이(2026-49~52)는 API v2 `history` 가 모델별 순위만 주어
+  GenRank.com 공개 질문 페이지의 ‘순위 추이’ 표 값으로 채웠습니다(2026-12-26 열람, 스냅샷의 `trend_4w_source`).
+- 원문: <https://www.genrank.com/ko-kr/c/services-financial-insurance> · 질문 페이지 `https://www.genrank.com/ko-kr/q/{slug}` · 브랜드 페이지 `https://www.genrank.com/ko-kr/e/{브랜드명}`
+
+### 손해보험협회 소비자포털 공시 (공개 공시, 2026-12-25 직접 열람·대조)
+
+`data/knia_disclosure.json`
+
+| 데이터셋 | 출처 | 기준 기간 |
+|---|---|---|
+| 보험금 부지급률·청구 후 해지비율 (장기 16곳 / 자동차 11곳) | <https://consumer.knia.or.kr/m/disclosure/item/07.do> | 2026년 상반기 (2026.1.1~6.30) |
+| 민원건수 (자체·대외·합계, 유형별 ‘보상(보험금)’) | <https://kpub.knia.or.kr/etcb/CivilCount.knia> → <https://consumer.knia.or.kr/disclosure/item/01.do> | 2026년 3분기 (2026.7.1~9.30), 전분기 2026년 2분기 |
+| 보험금 지급기간 (신속지급·추가소요, 장기/자동차) | <https://consumer.knia.or.kr/m/disclosure/item/08.do> | 2026년 상반기 |
+
+- 수집 방법: 브라우저로 공개 페이지 3곳을 열어 표를 읽고 수동 대조. 자동 대량 수집·스크래핑 없음.
+- **중립성**: 공시 표에 포함된 16개 손해보험사를 모두 JSON에 수록하되, 화면(질문·보험사·대조·카드)에서는
+  상위 10곳만 다룹니다. 화면 HTML에는 특정 회사명이 따로 드러나지 않도록 `scripts/verify.py` 가 검사합니다.
+  내부 자료·비공개 수치는 쓰지 않았습니다.
+- 비교 한계 각주는 화면 곳곳에 고정 표시: 부지급률은 직전 3개 회계연도 신계약 중 해당 반기에 청구·심사가 완료된 건 기준(건수 기준)이고, 회사마다 상품 구성이 달라 단순 비교로 지급 성향을 판단하기에는 한계가 있습니다. 청구 후 해지 사유는 공시에 없습니다.
+- 손해보험협회 공시는 손해보험사만 대상입니다. **생명보험사 3곳(삼성생명·한화생명·교보생명)과 보험 비교 플랫폼(보험다모아)**은 공시 칸을 ‘—’로 두고 그 이유를 적었습니다(생보협회·금감원 자료는 다음 단계).
+
+---
+
+## 3. 실행
+
+표준 라이브러리(Python 3.9+)만으로 동작합니다(Node·npm·외부 패키지 0 — Node가 없는 환경에서도 빌드·실행·검증 가능하도록 Python으로 맞췄습니다).
+
+```bash
+cd app
+python3 server.py                 # http://127.0.0.1:4173
+```
+
+- 저장된 스냅샷 모드: 위 한 줄이면 끝. `/` `/q/<slug>` `/insurer/<id>` `/compare` `/card` (확장자 없는 주소) 지원.
+- 정적 호스팅(GitHub Pages·Vercel·Netlify 등)에 이 폴더를 그대로 올려도 동작합니다. 내부 링크는 모두 상대 경로라
+  하위 경로 배포(`https://…/claim-first/`)에서도 깨지지 않습니다(`.nojekyll` 포함).
+- 재빌드: `SITE_URL=https://heeheenakrock-hub.github.io/claim-first python3 scripts/build.py`
+  — `SITE_URL` 을 넣으면 canonical·og:image·sitemap 이 그 주소로 생성됩니다.
+- 자체 점검: `python3 scripts/verify.py` → 745개 검사, 문제 0건.
+- OG 이미지 생성: `python3 scripts/make_og.py` (Pillow 필요 — 이미 생성된 `assets/og/*.png` 20장이 포함되어 있으므로 보통 다시 만들 필요 없음).
+
+### 라이브 API 연결 — 환경변수 하나
+
+GenRank.com API v2 는 **CORS 헤더가 없어 브라우저에서 직접 부를 수 없습니다.** 키는 항상 서버에만 둡니다.
+
+```bash
+export GENRANK_API_KEY=grk_...        # 터미널/배포 환경변수에만. 채팅·파일·저장소에 넣지 않음
+python3 scripts/fetch_genrank.py      # 스냅샷 갱신 + 정적 페이지·data/*.js 재빌드
+python3 server.py                     # 라이브 모드: /config.js · /api/genrank/snapshot
+```
+
+- 페이지는 `config.js` → `data/genrank_snapshot.js` → `data/genrank_adapter.js` 순으로 읽습니다. 서버가 `/config.js` 로 `window.__GENRANK_CONFIG__ = { live: true, endpoint: '/api/genrank/snapshot' }` 를 내려 주면 페이지가 그 엔드포인트에서 갱신된 스냅샷을 읽고, 없으면 저장된 스냅샷(`data/genrank_snapshot.js`)을 그대로 씁니다.
+- `server.py` 는 키가 있으면 시작 시·주기(기본 600초, `GENRANK_LIVE_TTL`)마다 **백그라운드**로 갱신하고, 갱신이 실패해도(429·빈 결과·느린 응답) 직전 스냅샷을 계속 서빙합니다(9초 타임아웃 후 클라이언트도 스냅샷으로 폴백).
+- `scripts/fetch_genrank.py` 가 쓰는 API 경로 (모두 GET, `Authorization: Bearer <key>`, `language=ko`):
+
+```
+/runs?language=ko&weeks=4
+/categories/services-financial-insurance/questions?language=ko&limit=200   (status=active 질문만 사용)
+/questions/results?slugs=…&language=ko
+/questions/{slug}/history?language=ko&weeks=4
+/categories/services-financial-insurance/rankings?language=ko&limit=50
+/categories/services-financial-insurance/history?language=ko&weeks=9&top=10
+/entities/search?q=<브랜드>&language=ko&limit=5
+/entities/{id}/overview?language=ko
+```
+
+- 모델 ID 변환: API v2 의 `openai/gpt-6-luna → chatgpt`, `serpapi/naver-ai-overview → naver_briefing`, `anthropic/claude-haiku-5.5 → claude`, `google/gemini-3.5-flash-lite → gemini`, `serpapi/google-ai-overview → google_aio`, `serpapi/naver-ai-mode → naver_aitab`.
+- API `history` 는 모델별 순위만 주고 질문별 통합 점수·신뢰구간은 주지 않습니다. 같은 에디션(2026-52)인 동안은 이미 확인한 점수를 유지하고,
+  에디션이 바뀌면 공개 질문 페이지의 점수·4주 추이 표로 채워야 합니다(스크립트 주석 참고).
+- 요청 간격 2.2초(분당 30회 한도 대응), 429/503은 `Retry-After` 만큼 대기 후 최대 2회 재시도. 키는 출력하지 않습니다.
+- 개발 트랙 키 한도: 분당 30 · 하루 1,000 · 한 달 10,000 (2027-01-19까지, 일요일은 분·일 기본 한도).
+
+---
+
+## 4. 파일 구조
+
+```
+app/
+├── index.html                     홈 (빌드 산출물)
+├── q/<genrank-slug>.html          질문 상세 7개 (빌드 산출물)
+├── insurer/<id>.html              보험사 상세 10개 (빌드 산출물)
+├── compare.html                   2사 대조 (클라이언트 렌더)
+├── card.html                      내 질문 카드 (클라이언트 렌더 · PNG 저장)
+├── 404.html
+├── config.js                      정적 기본값(live:false). server.py 가 /config.js 를 동적으로 덮어씀
+├── robots.txt · sitemap.xml
+├── .nojekyll                      GitHub Pages 정적 배포용
+├── .gitignore                     .env·__pycache__·임시파일 제외
+├── assets/
+│   ├── style.css                  에디토리얼 스타일시트 (종이 #FAF8F3 · 잉크 #15130F · 인주 #A8362A)
+│   ├── site.js                    모드 칩 · 2사 대조 · 내 질문 카드 · 캔버스 카드
+│   └── og/*.png                   페이지별 og:image 1200×630 (20장)
+├── data/
+│   ├── genrank_snapshot.json      GenRank.com API v2 라이브 확인 스냅샷 (에디션 2026-52, 2026-12-26 갱신)
+│   ├── genrank_snapshot.js        같은 내용의 window 래퍼 (file:// 호환)
+│   ├── knia_disclosure.json       손해보험협회 공시 (부지급률·해지비율·민원·지급기간)
+│   ├── knia_disclosure.js         같은 내용의 window 래퍼
+│   └── genrank_adapter.js         ★ 데이터 어댑터 (스냅샷 ↔ 라이브 API 전환·URL 헬퍼)
+├── scripts/
+│   ├── build.py                   정적 페이지 빌드 (표준 라이브러리)
+│   ├── fetch_genrank.py           GenRank API v2 라이브 갱신 (GENRANK_API_KEY)
+│   ├── make_og.py                 og:image 생성 (Pillow)
+│   └── verify.py                  산출물 자체 점검 (링크·메타·출처 표기·수치 일관성·보안)
+├── server.py                      로컬 서버 + /config.js + /api/genrank/snapshot
+└── README.md
+```
+
+---
+
+## 5. 자체 점검 · 보안 검수
+
+```bash
+python3 scripts/verify.py
+```
+
+결과: **checks 745, problems 0** (2026-12-26)
+
+- 모든 HTML(21장)에 `출처: GenRank.com`(푸터) · `<title>` · meta description · og:image · canonical 존재
+- 내부 링크(질문 7 · 보험사 10 · compare · card · 자산)가 실제 파일로 이어짐 (깨진 링크 0)
+- sitemap(20 URL)·robots 존재, 배포 하위 경로(`/claim-first/`) 매핑 확인
+- 스냅샷/공시 JSON 수치가 화면 문장과 일치 (예: 청구 질문 1위 KB손보 55.7점 ↔ 부지급률 1.23%)
+- 화면 HTML에 특정 보험사명이 등장하지 않음(공개 공시 JSON에만 중립적으로 수록)
+- `data/*.js` 가 JSON과 동일
+
+공개 저장소 업로드 전 검수(2026-12-26): API 키 패턴(`grk_…`) **0건**, 개인정보(이름·연락처·이메일·주소·소속 기관명) **0건**,
+`.env`·로그·임시파일·`__pycache__` 없음, `GENRANK_API_KEY` 라는 변수 이름만 문서에 언급(값 없음).
+
+---
+
+## 6. 한계와 다음 단계 (정직하게)
+
+- **질문별 점수**: GenRank.com API v2 의 질문별 `history`/`results` 는 모델별 순위·답변만 주고 질문별 통합 점수·신뢰구간은 주지 않습니다.
+  그래서 질문별 점수는 공개 질문 페이지에서 확인한 2026-52 에디션 값을 유지했고, 공개 페이지와 같은 주(같은 에디션)임을 API `/runs` 로 확인했습니다.
+- **생명보험사 공시**: 생보협회 경영공시실·금감원 지표(부지급률·민원 등)는 1차 버전에서 다루지 않고 “공시 대상 아님”으로 표시했습니다.
+- **인용 출처 유형**: API `/citations` 의 `responses` 는 ‘그 유형을 인용한 답변 수’로, 공개 페이지의 ‘출처 유형별 인용’ 건수와 지표가 달라
+  공개 페이지 값을 유지했습니다.
+- **확산 활동**(GitHub 스타·소개 글·시연 영상)은 이 MVP 범위 밖입니다.
+
+---
+
+## 7. 출처 표기 · 중립성 고지
+
+- GenRank.com 데이터 이용약관(제3조)에 따른 출처 표기: **Source: GenRank.com** / 화면 표기: **출처: GenRank.com**
+- 손해보험협회 소비자포털 공개 공시: 각 데이터의 기준 기간과 URL을 화면에 표시
+- 본 서비스는 GenRank.com 또는 손해보험협회와 제휴·후원 관계가 없으며, GenRank.com이 특정 브랜드를 보증한다고 암시하지 않습니다.
+- AI 답변은 각 AI 서비스가 만든 것으로 사실과 다를 수 있고, GenRank.com의 의견이나 추천이 아닙니다. 이 서비스는 보험사를 추천하거나 순위를 매기지 않습니다.

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://heeheenakrock-hub.github.io/claim-first/sitemap.xml

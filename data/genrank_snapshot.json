@@ -1,0 +1,3771 @@
+{
+  "meta": {
+    "source": "GenRank.com",
+    "attribution": "출처: GenRank.com",
+    "category_key": "services-financial-insurance",
+    "category_name": "보험",
+    "category_url": "https://www.genrank.com/ko-kr/c/services-financial-insurance",
+    "edition": "2026-52",
+    "week_start": "2026-12-20",
+    "week_start_label": "2026년 12월 20일",
+    "methodology_version": "7.2",
+    "brands_total": 80,
+    "brands_published": 50,
+    "questions_total": 7,
+    "answers_per_question_per_week": 24,
+    "panel": [
+      {
+        "id": "chatgpt",
+        "name": "ChatGPT",
+        "variant": "GPT-6 Luna",
+        "weight_pct": 25
+      },
+      {
+        "id": "naver_briefing",
+        "name": "네이버 AI 브리핑",
+        "variant": null,
+        "weight_pct": 23
+      },
+      {
+        "id": "claude",
+        "name": "Claude",
+        "variant": "Claude Haiku 5.5",
+        "weight_pct": 19
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini",
+        "variant": "Gemini 3.5 Flash-Lite",
+        "weight_pct": 16
+      },
+      {
+        "id": "google_aio",
+        "name": "구글 AI 개요",
+        "variant": null,
+        "weight_pct": 9
+      },
+      {
+        "id": "naver_aitab",
+        "name": "네이버 AI탭",
+        "variant": null,
+        "weight_pct": 8
+      }
+    ],
+    "fetched_at": "2026-12-26 11:44 (KST)",
+    "fetched_via": "GenRank API v2 라이브 호출 (scripts/fetch_genrank.py)",
+    "api_verified": true,
+    "notes": [
+      "GenRank.com 점수는 이 카테고리의 질문마다 브랜드가 받은 점수를 더한 값이며 상한이 없습니다. 같은 카테고리·같은 에디션 안에서만 비교합니다.",
+      "질문 하나의 점수는 브랜드마다 답변 최대 24개를 기반으로 하므로 흐름 참고용이며, 판단은 카테고리 순위로 하라고 GenRank.com이 안내합니다(±는 95% 신뢰구간).",
+      "AI 답변이 언급한 곳을 보여 줄 뿐 검증된 추천이 아닙니다. 계약·금융 결정 전에 직접 확인해야 합니다(GenRank.com 안내).",
+      "질문별 점수·순위·AI별 답변·인용은 GenRank.com 공개 질문 페이지(2026-12-20 에디션, 방법론 v7.2)에서 읽은 값입니다."
+    ]
+  },
+  "citation_types": {
+    "week_start": "2026-12-20",
+    "week_end": "2026-12-26",
+    "note": "이번 주 모든 질문의 답변 기준 — 인용한 답변 수",
+    "types": [
+      {
+        "label": "포털",
+        "answers": 27
+      },
+      {
+        "label": "공공",
+        "answers": 10
+      },
+      {
+        "label": "언론",
+        "answers": 9
+      },
+      {
+        "label": "소셜",
+        "answers": 8
+      },
+      {
+        "label": "커뮤니티",
+        "answers": 8
+      },
+      {
+        "label": "리뷰 및 중개 플랫폼",
+        "answers": 1
+      },
+      {
+        "label": "그 외",
+        "answers": 98
+      }
+    ]
+  },
+  "category": {
+    "key": "services-financial-insurance",
+    "name": "보험",
+    "rankings": [
+      {
+        "rank": 1,
+        "name": "현대해상",
+        "score": 317.2475,
+        "genrank_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98",
+        "genrank_slug": "현대해상"
+      },
+      {
+        "rank": 2,
+        "name": "삼성화재",
+        "score": 284.7875,
+        "genrank_id": "e5164cba-6d00-46f7-a101-13ff58888b52",
+        "genrank_slug": "삼성화재"
+      },
+      {
+        "rank": 3,
+        "name": "KB손보",
+        "score": 254.0851,
+        "genrank_id": "3041b714-cf34-4bac-a08f-d496963cc181",
+        "genrank_slug": "kb손보"
+      },
+      {
+        "rank": 4,
+        "name": "DB손해보험",
+        "score": 250.4321,
+        "genrank_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354",
+        "genrank_slug": "db손해보험"
+      },
+      {
+        "rank": 5,
+        "name": "삼성생명",
+        "score": 156.6866,
+        "genrank_id": "e261c368-fde6-4c51-a069-8ba984bf6270",
+        "genrank_slug": "삼성생명"
+      },
+      {
+        "rank": 6,
+        "name": "한화생명",
+        "score": 133.934,
+        "genrank_id": "bc9daa3c-1611-4907-af0a-f42c9573f290",
+        "genrank_slug": "한화생명"
+      },
+      {
+        "rank": 7,
+        "name": "메리츠화재",
+        "score": 132.8897,
+        "genrank_id": "fd563175-b6dc-40d2-9b62-221555f9f965",
+        "genrank_slug": "메리츠화재"
+      },
+      {
+        "rank": 8,
+        "name": "교보생명",
+        "score": 116.3201,
+        "genrank_id": "65177df3-9cd9-46e8-94a1-f5f62b3ce6d5",
+        "genrank_slug": "교보생명"
+      },
+      {
+        "rank": 9,
+        "name": "보험다모아",
+        "score": 71.9119,
+        "genrank_id": "a781e108-4b60-4e05-855c-1612fb2bde46",
+        "genrank_slug": "보험다모아"
+      },
+      {
+        "rank": 10,
+        "name": "카카오페이손해보험",
+        "score": 65.5464,
+        "genrank_id": "e9e73e3b-eb88-4336-b03e-28fa04a271ad",
+        "genrank_slug": "카카오페이손해보험"
+      },
+      {
+        "rank": 11,
+        "name": "신한라이프",
+        "score": 60.4053,
+        "genrank_id": "d1b80d15-f6d4-4bc9-adb9-d901028ca831",
+        "genrank_slug": "신한라이프"
+      },
+      {
+        "rank": 12,
+        "name": "DB생명",
+        "score": 39.2389,
+        "genrank_id": "e7c511fd-2ee8-4c8e-920b-52ffad3c4c83",
+        "genrank_slug": "db생명"
+      },
+      {
+        "rank": 13,
+        "name": "마이뱅크",
+        "score": 31.2815,
+        "genrank_id": "cacee913-e2d7-4e53-8617-5d3071176d6a",
+        "genrank_slug": "마이뱅크"
+      },
+      {
+        "rank": 14,
+        "name": "한화손해보험",
+        "score": 24.5295,
+        "genrank_id": "16e8a15a-aee8-4bdf-9499-be836bd5c285",
+        "genrank_slug": "한화손해보험"
+      },
+      {
+        "rank": 15,
+        "name": "KB라이프",
+        "score": 24.2795,
+        "genrank_id": "f115d115-a386-44b0-a360-d04c0246b83e",
+        "genrank_slug": "kb라이프"
+      },
+      {
+        "rank": 16,
+        "name": "미래에셋생명",
+        "score": 23.3978,
+        "genrank_id": "7be10925-0d36-4ed0-9a38-090f59e45e24",
+        "genrank_slug": "미래에셋생명"
+      },
+      {
+        "rank": 17,
+        "name": "동양생명",
+        "score": 21.536,
+        "genrank_id": "8198cc89-314f-4c32-a9b5-32492a369345",
+        "genrank_slug": "동양생명"
+      },
+      {
+        "rank": 18,
+        "name": "흥국화재",
+        "score": 21.3007,
+        "genrank_id": "b7bde495-f61e-4135-9e62-53cbda7ea9c0",
+        "genrank_slug": "흥국화재"
+      },
+      {
+        "rank": 19,
+        "name": "삼성화재 다이렉트",
+        "score": 20.9196,
+        "genrank_id": "78418f1d-1050-4d5f-93f8-dd1bbfeae223",
+        "genrank_slug": "삼성화재-다이렉트"
+      },
+      {
+        "rank": 20,
+        "name": "메트라이프생명",
+        "score": 20.5521,
+        "genrank_id": "e5190688-f1e7-418c-badb-4f38d5c2d2e5",
+        "genrank_slug": "메트라이프생명"
+      },
+      {
+        "rank": 21,
+        "name": "라이나생명",
+        "score": 18.2453,
+        "genrank_id": "4decfde2-768d-455b-9245-c3164bdf3d38",
+        "genrank_slug": "라이나생명"
+      },
+      {
+        "rank": 22,
+        "name": "교보라이프플래닛",
+        "score": 18.059,
+        "genrank_id": "ab8f0986-219e-48f7-9c6c-6a2eea68ba07",
+        "genrank_slug": "교보라이프플래닛"
+      },
+      {
+        "rank": 23,
+        "name": "농협손해보험",
+        "score": 17.8998,
+        "genrank_id": "3657d55b-5687-49a2-b329-f2cc7831f67c",
+        "genrank_slug": "농협손해보험"
+      },
+      {
+        "rank": 24,
+        "name": "처브라이프생명",
+        "score": 16.8463,
+        "genrank_id": "5352b753-d971-46fd-9325-d5d1fa958bdc",
+        "genrank_slug": "처브라이프생명"
+      },
+      {
+        "rank": 25,
+        "name": "하나손해보험",
+        "score": 13.0256,
+        "genrank_id": "03da2e94-1b72-481d-9ae2-6cb67d90a22d",
+        "genrank_slug": "하나손해보험"
+      },
+      {
+        "rank": 26,
+        "name": "캐롯손해보험",
+        "score": 12.7728,
+        "genrank_id": "1e3a68a2-4229-4995-b037-dea6c3002a73",
+        "genrank_slug": "캐롯손해보험"
+      },
+      {
+        "rank": 27,
+        "name": "ABL생명",
+        "score": 11.8266,
+        "genrank_id": "06ca896b-7f27-4c5d-a360-b38619bad73c",
+        "genrank_slug": "abl생명"
+      },
+      {
+        "rank": 28,
+        "name": "하나생명",
+        "score": 11.4243,
+        "genrank_id": "4e0a5c98-0407-47d5-9aad-71171c4fce27",
+        "genrank_slug": "하나생명"
+      },
+      {
+        "rank": 29,
+        "name": "DB손해보험 다이렉트",
+        "score": 11.3372,
+        "genrank_id": "9dba3878-4bd3-4240-8e32-c210717673ae",
+        "genrank_slug": "db손해보험-다이렉트"
+      },
+      {
+        "rank": 30,
+        "name": "AXA손보",
+        "score": 10.374,
+        "genrank_id": "d30dd440-d80e-4d6f-affa-e41abb174bf9",
+        "genrank_slug": "axa손보"
+      },
+      {
+        "rank": 31,
+        "name": "NH농협손해보험",
+        "score": 9.971,
+        "genrank_id": "96d7930a-dc50-4f02-802d-a1d39e3207dd",
+        "genrank_slug": "nh농협손해보험"
+      },
+      {
+        "rank": 32,
+        "name": "토스",
+        "score": 8.7166,
+        "genrank_id": "62e00628-9161-4799-8e8f-e80dee2d37f7",
+        "genrank_slug": "토스"
+      },
+      {
+        "rank": 33,
+        "name": "푸본현대생명",
+        "score": 8.2076,
+        "genrank_id": "11c29cd1-8511-4c05-8f8f-15fd056012c9",
+        "genrank_slug": "푸본현대생명"
+      },
+      {
+        "rank": 34,
+        "name": "Northwestern Mutual",
+        "score": 7.4213,
+        "genrank_id": "7eeec10a-aa76-421d-a97b-dc64d22f7112",
+        "genrank_slug": "northwestern-mutual-2"
+      },
+      {
+        "rank": 35,
+        "name": "AAA Insurance",
+        "score": 7.1806,
+        "genrank_id": "d23572a2-3c1e-4361-97cd-1d53fcc211f5",
+        "genrank_slug": "aaa-insurance"
+      },
+      {
+        "rank": 36,
+        "name": "USAA",
+        "score": 7.0346,
+        "genrank_id": "9f6dc550-1ab0-4756-a067-f2d6cb952aff",
+        "genrank_slug": "usaa-2"
+      },
+      {
+        "rank": 37,
+        "name": "토글 (보험 비교 플랫폼)",
+        "score": 6.8766,
+        "genrank_id": "36b725fe-e440-4e16-8f81-14490fa63ca1",
+        "genrank_slug": "토글-보험-비교-플랫폼"
+      },
+      {
+        "rank": 38,
+        "name": "삼성 (기관 및 단체)",
+        "score": 6.25,
+        "genrank_id": "d4130674-0290-4437-824f-f560c5a56bc2",
+        "genrank_slug": "삼성-organization"
+      },
+      {
+        "rank": 39,
+        "name": "캐롯",
+        "score": 6.1832,
+        "genrank_id": "174fbe02-6fa3-42b9-aa02-d21f880b3144",
+        "genrank_slug": "캐롯"
+      },
+      {
+        "rank": 40,
+        "name": "예별손보",
+        "score": 6.0197,
+        "genrank_id": "eae3e878-f406-45fd-867e-64c5d36b120c",
+        "genrank_slug": "예별손보"
+      },
+      {
+        "rank": 41,
+        "name": "흥국생명",
+        "score": 5.7856,
+        "genrank_id": "d0ada021-9d98-4486-874b-f51d73589c9c",
+        "genrank_slug": "흥국생명"
+      },
+      {
+        "rank": 42,
+        "name": "교보",
+        "score": 4.8039,
+        "genrank_id": "bb44fed1-bef2-4c34-ae27-86beb3df3eb8",
+        "genrank_slug": "교보"
+      },
+      {
+        "rank": 43,
+        "name": "Kaiser Permanente",
+        "score": 4.75,
+        "genrank_id": "22f1eff9-cc87-4cb0-bbb3-5f1c38709d7f",
+        "genrank_slug": "kaiser-permanente-2"
+      },
+      {
+        "rank": 44,
+        "name": "NH농협손해보험/생명",
+        "score": 4.6558,
+        "genrank_id": "4abdf4b3-40fc-4c23-a683-b4abd36e6fa3",
+        "genrank_slug": "nh농협손해보험-생명"
+      },
+      {
+        "rank": 45,
+        "name": "Naver Pay",
+        "score": 4.4196,
+        "genrank_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138",
+        "genrank_slug": "naver-pay"
+      },
+      {
+        "rank": 46,
+        "name": "AIA생명",
+        "score": 4.2697,
+        "genrank_id": "43de3833-7306-484c-965f-68b46cfff2ab",
+        "genrank_slug": "aia생명"
+      },
+      {
+        "rank": 47,
+        "name": "iM라이프",
+        "score": 4.247,
+        "genrank_id": "6d45b163-39f1-40ad-8c49-63c23238c031",
+        "genrank_slug": "im라이프"
+      },
+      {
+        "rank": 48,
+        "name": "한화 (생명보험사)",
+        "score": 4.2312,
+        "genrank_id": "46de979d-e00f-4a39-ac53-d975cd5ae651",
+        "genrank_slug": "한화-생명보험사"
+      },
+      {
+        "rank": 49,
+        "name": "신한생명",
+        "score": 3.9012,
+        "genrank_id": "24301ebc-c685-4f5e-91d4-8be0eddba60b",
+        "genrank_slug": "신한생명"
+      },
+      {
+        "rank": 50,
+        "name": "농협생명",
+        "score": 3.7867,
+        "genrank_id": "e773bb64-8632-4b0d-b7bb-a70821d2777d",
+        "genrank_slug": "농협생명"
+      }
+    ],
+    "history_top10": {
+      "weeks": [
+        "2026-44",
+        "2026-45",
+        "2026-46",
+        "2026-47",
+        "2026-48",
+        "2026-49",
+        "2026-50",
+        "2026-51",
+        "2026-52"
+      ],
+      "rows": [
+        {
+          "name": "현대해상",
+          "ranks": [
+            4,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "삼성화재",
+          "ranks": [
+            2,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "KB손보",
+          "ranks": [
+            3,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            3
+          ]
+        },
+        {
+          "name": "DB손해보험",
+          "ranks": [
+            1,
+            4,
+            4,
+            4,
+            4,
+            3,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "name": "삼성생명",
+          "ranks": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        {
+          "name": "한화생명",
+          "ranks": [
+            9,
+            8,
+            9,
+            9,
+            8,
+            7,
+            7,
+            6,
+            6
+          ]
+        },
+        {
+          "name": "메리츠화재",
+          "ranks": [
+            7,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            7,
+            7
+          ]
+        },
+        {
+          "name": "교보생명",
+          "ranks": [
+            8,
+            7,
+            7,
+            7,
+            7,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "보험다모아",
+          "ranks": [
+            6,
+            9,
+            8,
+            8,
+            9,
+            9,
+            9,
+            10,
+            9
+          ]
+        },
+        {
+          "name": "카카오페이손해보험",
+          "ranks": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10,
+            11,
+            11,
+            10
+          ]
+        }
+      ]
+    },
+    "ai_mentions_top10": {
+      "window": "2026-49 ~ 2026-52",
+      "answers_per_surface": 28,
+      "surfaces": [
+        {
+          "id": "chatgpt",
+          "name": "ChatGPT"
+        },
+        {
+          "id": "naver_briefing",
+          "name": "네이버 AI 브리핑"
+        },
+        {
+          "id": "claude",
+          "name": "Claude"
+        },
+        {
+          "id": "gemini",
+          "name": "Gemini"
+        },
+        {
+          "id": "google_aio",
+          "name": "구글 AI 개요"
+        },
+        {
+          "id": "naver_aitab",
+          "name": "네이버 AI탭"
+        }
+      ],
+      "rows": [
+        {
+          "name": "현대해상",
+          "counts": [
+            13,
+            13,
+            20,
+            20,
+            19,
+            15
+          ]
+        },
+        {
+          "name": "삼성화재",
+          "counts": [
+            12,
+            9,
+            21,
+            20,
+            14,
+            11
+          ]
+        },
+        {
+          "name": "KB손보",
+          "counts": [
+            13,
+            10,
+            15,
+            20,
+            16,
+            15
+          ]
+        },
+        {
+          "name": "DB손해보험",
+          "counts": [
+            10,
+            12,
+            22,
+            17,
+            13,
+            14
+          ]
+        },
+        {
+          "name": "삼성생명",
+          "counts": [
+            6,
+            5,
+            9,
+            12,
+            8,
+            10
+          ]
+        },
+        {
+          "name": "한화생명",
+          "counts": [
+            6,
+            6,
+            10,
+            11,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "메리츠화재",
+          "counts": [
+            1,
+            9,
+            14,
+            13,
+            7,
+            9
+          ]
+        },
+        {
+          "name": "교보생명",
+          "counts": [
+            4,
+            6,
+            6,
+            11,
+            9,
+            7
+          ]
+        },
+        {
+          "name": "보험다모아",
+          "counts": [
+            9,
+            3,
+            6,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "카카오페이손해보험",
+          "counts": [
+            3,
+            3,
+            4,
+            3,
+            4,
+            7
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "auto",
+      "order": 1,
+      "short": "자동차보험",
+      "topic": "auto",
+      "slug": "insurance-providers-auto-coverage-ko",
+      "text": "자동차 보험에 가장 좋은 보험사는?",
+      "answers_measured": 24,
+      "brands_in_answers": 13,
+      "question_rank_score": 100,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "삼성화재",
+          "mentions": "21/24",
+          "score": 74.9,
+          "ci": 10.8,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 2,
+          "name": "DB손해보험",
+          "mentions": "22/24",
+          "score": 64.7,
+          "ci": 8.3,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 3,
+          "name": "현대해상",
+          "mentions": "21/24",
+          "score": 55.6,
+          "ci": 10.5,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 4,
+          "name": "KB손보",
+          "mentions": "20/24",
+          "score": 55.5,
+          "ci": 12.3,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 5,
+          "name": "보험다모아",
+          "mentions": "5/24",
+          "score": 16.4,
+          "ci": 16.3,
+          "genrank_entity_id": "a781e108-4b60-4e05-855c-1612fb2bde46"
+        },
+        {
+          "rank": 6,
+          "name": "메리츠화재",
+          "mentions": "5/24",
+          "score": 8.4,
+          "ci": 6.4,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        },
+        {
+          "rank": 7,
+          "name": "캐롯손해보험",
+          "mentions": "3/24",
+          "score": 6.9,
+          "ci": 6.8,
+          "genrank_entity_id": "1e3a68a2-4229-4995-b037-dea6c3002a73"
+        },
+        {
+          "rank": 8,
+          "name": "캐롯",
+          "mentions": "3/24",
+          "score": 6.2,
+          "ci": 7.3,
+          "genrank_entity_id": "174fbe02-6fa3-42b9-aa02-d21f880b3144"
+        },
+        {
+          "rank": 9,
+          "name": "한화손해보험",
+          "mentions": "3/24",
+          "score": 4.6,
+          "ci": 5.5,
+          "genrank_entity_id": "16e8a15a-aee8-4bdf-9499-be836bd5c285"
+        },
+        {
+          "rank": 10,
+          "name": "Naver Pay",
+          "mentions": "1/24",
+          "score": 4.4,
+          "ci": 8.7,
+          "genrank_entity_id": "a49055f8-dfb0-416f-957a-6f2eb7d31138"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "삼성화재",
+            "ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "현대해상",
+            "ranks": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "name": "KB손보",
+            "ranks": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "name": "보험다모아",
+            "ranks": [
+              5,
+              6,
+              5,
+              5
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              7,
+              7,
+              7,
+              6
+            ]
+          },
+          {
+            "name": "캐롯손해보험",
+            "ranks": [
+              6,
+              5,
+              6,
+              7
+            ]
+          },
+          {
+            "name": "캐롯",
+            "ranks": [
+              26,
+              null,
+              8,
+              8
+            ]
+          },
+          {
+            "name": "한화손해보험",
+            "ranks": [
+              8,
+              9,
+              9,
+              9
+            ]
+          },
+          {
+            "name": "Naver Pay",
+            "ranks": [
+              20,
+              null,
+              null,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 5,
+          "brands": [
+            "삼성화재",
+            "보험다모아",
+            "DB손해보험",
+            "현대해상",
+            "KB손보"
+          ],
+          "excluded": [],
+          "citations": [
+            "kcsi.kmac.co.kr",
+            "carinfo.knia.or.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 7,
+          "brands": [
+            "보험다모아",
+            "Naver Pay",
+            "토스",
+            "삼성화재",
+            "현대해상",
+            "DB손해보험",
+            "KB손보"
+          ],
+          "excluded": [],
+          "citations": [
+            "velog.io",
+            "blog.naver.com",
+            "illysig.tistory.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 6,
+          "brands": [
+            "KB손보",
+            "DB손해보험",
+            "현대해상",
+            "삼성화재",
+            "캐롯손해보험",
+            "보험다모아"
+          ],
+          "excluded": [],
+          "citations": [
+            "dtoday.co.kr",
+            "redpostbox.kr",
+            "normen.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 8,
+          "brands": [
+            "삼성화재",
+            "DB손해보험",
+            "현대해상",
+            "KB손보",
+            "메리츠화재",
+            "한화손해보험",
+            "캐롯",
+            "보험다모아"
+          ],
+          "excluded": [],
+          "citations": [
+            "car.finance-information.net",
+            "normen.co.kr",
+            "insweb.dothome.co.kr",
+            "best3review.tistory.com",
+            "gold-finance-master.tistory.com",
+            "youtube.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 4,
+          "brands": [
+            "삼성화재",
+            "현대해상",
+            "DB손해보험",
+            "메리츠화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "khan.co.kr",
+            "banksalad.com",
+            "m.blog.naver.com",
+            "blog.naver.com",
+            "clien.net",
+            "edon-car.beforeforget.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 5,
+          "brands": [
+            "삼성화재",
+            "현대해상",
+            "KB손보",
+            "DB손해보험",
+            "보험다모아"
+          ],
+          "excluded": [],
+          "citations": [
+            "cafe.naver.com",
+            "blog.naver.com"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/insurance-providers-auto-coverage-ko",
+      "week_start": "2026-12-20"
+    },
+    {
+      "id": "cancer",
+      "order": 2,
+      "short": "암보험",
+      "topic": "cancer",
+      "slug": "financial-insurance-best-general",
+      "text": "암보험 가입하기 좋은 보험사 어디야?",
+      "answers_measured": 24,
+      "brands_in_answers": 27,
+      "question_rank_score": 83,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "DB손해보험",
+          "mentions": "14/24",
+          "score": 40.9,
+          "ci": 9.4,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 2,
+          "name": "삼성화재",
+          "mentions": "10/24",
+          "score": 39.9,
+          "ci": 12.7,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 3,
+          "name": "보험다모아",
+          "mentions": "9/24",
+          "score": 36.4,
+          "ci": 13.5,
+          "genrank_entity_id": "a781e108-4b60-4e05-855c-1612fb2bde46"
+        },
+        {
+          "rank": 4,
+          "name": "현대해상",
+          "mentions": "12/24",
+          "score": 34.5,
+          "ci": 10.2,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 5,
+          "name": "한화생명",
+          "mentions": "11/24",
+          "score": 34.3,
+          "ci": 17.0,
+          "genrank_entity_id": "bc9daa3c-1611-4907-af0a-f42c9573f290"
+        },
+        {
+          "rank": 6,
+          "name": "메리츠화재",
+          "mentions": "10/24",
+          "score": 26.8,
+          "ci": 10.7,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        },
+        {
+          "rank": 7,
+          "name": "KB손보",
+          "mentions": "8/24",
+          "score": 16.1,
+          "ci": 4.6,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 8,
+          "name": "교보라이프플래닛",
+          "mentions": "5/24",
+          "score": 14.4,
+          "ci": 11.8,
+          "genrank_entity_id": "ab8f0986-219e-48f7-9c6c-6a2eea68ba07"
+        },
+        {
+          "rank": 9,
+          "name": "신한라이프",
+          "mentions": "2/24",
+          "score": 12.5,
+          "ci": 14.1,
+          "genrank_entity_id": "d1b80d15-f6d4-4bc9-adb9-d901028ca831"
+        },
+        {
+          "rank": 10,
+          "name": "농협손해보험",
+          "mentions": "5/24",
+          "score": 10.6,
+          "ci": 8.8,
+          "genrank_entity_id": "3657d55b-5687-49a2-b329-f2cc7831f67c"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              2,
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "삼성화재",
+            "ranks": [
+              5,
+              5,
+              3,
+              2
+            ]
+          },
+          {
+            "name": "보험다모아",
+            "ranks": [
+              1,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "name": "현대해상",
+            "ranks": [
+              4,
+              4,
+              5,
+              4
+            ]
+          },
+          {
+            "name": "한화생명",
+            "ranks": [
+              6,
+              6,
+              6,
+              5
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              3,
+              3,
+              4,
+              6
+            ]
+          },
+          {
+            "name": "KB손보",
+            "ranks": [
+              7,
+              7,
+              7,
+              7
+            ]
+          },
+          {
+            "name": "교보라이프플래닛",
+            "ranks": [
+              11,
+              11,
+              9,
+              8
+            ]
+          },
+          {
+            "name": "신한라이프",
+            "ranks": [
+              16,
+              9,
+              10,
+              9
+            ]
+          },
+          {
+            "name": "농협손해보험",
+            "ranks": [
+              9,
+              8,
+              8,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 1,
+          "brands": [
+            "보험다모아"
+          ],
+          "excluded": [],
+          "citations": [
+            "apps.apple.com",
+            "kca.go.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 0,
+          "brands": [],
+          "excluded": [],
+          "citations": [
+            "blog.naver.com",
+            "cafe.naver.com"
+          ],
+          "note": "이 답변에는 브랜드나 업체 이름이 나오지 않았습니다."
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 7,
+          "brands": [
+            "현대해상",
+            "삼성화재",
+            "DB손해보험",
+            "메리츠화재",
+            "한화생명",
+            "미래에셋생명",
+            "보험다모아"
+          ],
+          "excluded": [],
+          "citations": [
+            "groundhomerun.com",
+            "insurankr.com",
+            "bohumcheck.com",
+            "jsmind7.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 6,
+          "brands": [
+            "삼성화재",
+            "현대해상",
+            "DB손해보험",
+            "KB손보",
+            "한화생명",
+            "메리츠화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "happist.com",
+            "youtube.com",
+            "ajd.co.kr",
+            "from-space.tistory.com",
+            "tilnote.io"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 3,
+          "brands": [
+            "삼성화재",
+            "한화생명",
+            "DB손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "banksalad.com",
+            "medi.koreasafeic.kr",
+            "a-ha.io",
+            "blog.naver.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 3,
+          "brands": [
+            "한화생명",
+            "KB손보",
+            "현대해상"
+          ],
+          "excluded": [],
+          "citations": [
+            "blog.naver.com",
+            "myside.kr",
+            "cafe.naver.com"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/financial-insurance-best-general",
+      "week_start": "2026-12-20"
+    },
+    {
+      "id": "child",
+      "order": 3,
+      "short": "어린이보험",
+      "topic": "child",
+      "slug": "financial-insurance-best-general-2",
+      "text": "어린이보험 잘 되어 있는 보험사 추천해 줘",
+      "answers_measured": 24,
+      "brands_in_answers": 11,
+      "question_rank_score": 67,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "현대해상",
+          "mentions": "24/24",
+          "score": 100.0,
+          "ci": 0.0,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 2,
+          "name": "KB손보",
+          "mentions": "24/24",
+          "score": 71.5,
+          "ci": 2.3,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 3,
+          "name": "DB손해보험",
+          "mentions": "20/24",
+          "score": 54.4,
+          "ci": 12.9,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 4,
+          "name": "메리츠화재",
+          "mentions": "18/24",
+          "score": 47.2,
+          "ci": 8.4,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        },
+        {
+          "rank": 5,
+          "name": "삼성화재",
+          "mentions": "9/24",
+          "score": 23.6,
+          "ci": 10.8,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 6,
+          "name": "한화손해보험",
+          "mentions": "3/24",
+          "score": 5.6,
+          "ci": 5.6,
+          "genrank_entity_id": "16e8a15a-aee8-4bdf-9499-be836bd5c285"
+        },
+        {
+          "rank": 7,
+          "name": "보험다모아",
+          "mentions": "1/24",
+          "score": 3.4,
+          "ci": 6.6,
+          "genrank_entity_id": "a781e108-4b60-4e05-855c-1612fb2bde46"
+        },
+        {
+          "rank": 8,
+          "name": "NH농협손해보험",
+          "mentions": "2/24",
+          "score": 3.3,
+          "ci": 4.7,
+          "genrank_entity_id": "96d7930a-dc50-4f02-802d-a1d39e3207dd"
+        },
+        {
+          "rank": 9,
+          "name": "농협손해보험",
+          "mentions": "1/24",
+          "score": 2.1,
+          "ci": 4.1,
+          "genrank_entity_id": "3657d55b-5687-49a2-b329-f2cc7831f67c"
+        },
+        {
+          "rank": 10,
+          "name": "현대해상 다이렉트",
+          "mentions": "1/24",
+          "score": 1.2,
+          "ci": 2.4,
+          "genrank_entity_id": "7e87884d-c134-4080-a5a6-77ad179a0e3b"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "현대해상",
+            "ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "KB손보",
+            "ranks": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "name": "삼성화재",
+            "ranks": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          {
+            "name": "한화손해보험",
+            "ranks": [
+              8,
+              7,
+              6,
+              6
+            ]
+          },
+          {
+            "name": "보험다모아",
+            "ranks": [
+              7,
+              6,
+              7,
+              7
+            ]
+          },
+          {
+            "name": "NH농협손해보험",
+            "ranks": [
+              null,
+              null,
+              null,
+              8
+            ]
+          },
+          {
+            "name": "농협손해보험",
+            "ranks": [
+              12,
+              9,
+              null,
+              9
+            ]
+          },
+          {
+            "name": "현대해상 다이렉트",
+            "ranks": [
+              13,
+              12,
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 3,
+          "brands": [
+            "현대해상",
+            "DB손해보험",
+            "KB손보"
+          ],
+          "excluded": [],
+          "citations": [
+            "hi.co.kr",
+            "dbinsure.co.kr",
+            "kbinsure.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 4,
+          "brands": [
+            "현대해상",
+            "KB손보",
+            "DB손해보험",
+            "메리츠화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "genrank.com",
+            "blog.naver.com",
+            "cafe.naver.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 5,
+          "brands": [
+            "현대해상",
+            "DB손해보험",
+            "KB손보",
+            "메리츠화재",
+            "삼성화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "news.jkn.co.kr",
+            "foxcg.com",
+            "woorinote.kr",
+            "ins-compare.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 6,
+          "brands": [
+            "현대해상",
+            "KB손보",
+            "DB손해보험",
+            "메리츠화재",
+            "농협손해보험",
+            "NH농협손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "incarinsumall.co.kr",
+            "tilnote.io",
+            "m.cancerok.com",
+            "banksalad.com",
+            "youtube.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 5,
+          "brands": [
+            "현대해상",
+            "DB손해보험",
+            "KB손보",
+            "메리츠화재",
+            "NH농협손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "youtube.com",
+            "m.blog.naver.com",
+            "a-ha.io"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 3,
+          "brands": [
+            "현대해상",
+            "DB손해보험",
+            "KB손보"
+          ],
+          "excluded": [],
+          "citations": [
+            "villagebaby.kr",
+            "direct.hi.co.kr",
+            "cald.insuinfo.co.kr",
+            "kbinsure.co.kr"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/financial-insurance-best-general-2",
+      "week_start": "2026-12-20"
+    },
+    {
+      "id": "claim",
+      "order": 4,
+      "short": "보험금 청구",
+      "topic": "claim",
+      "slug": "financial-insurance-best-general-3",
+      "text": "보험금 청구 빠르고 잘 주는 보험사 어디야?",
+      "answers_measured": 24,
+      "brands_in_answers": 34,
+      "question_rank_score": 50,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "KB손보",
+          "mentions": "17/24",
+          "score": 55.7,
+          "ci": 7.9,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 2,
+          "name": "현대해상",
+          "mentions": "15/24",
+          "score": 42.9,
+          "ci": 14.7,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 3,
+          "name": "교보생명",
+          "mentions": "13/24",
+          "score": 38.6,
+          "ci": 17.3,
+          "genrank_entity_id": "65177df3-9cd9-46e8-94a1-f5f62b3ce6d5"
+        },
+        {
+          "rank": 4,
+          "name": "삼성화재",
+          "mentions": "12/24",
+          "score": 31.7,
+          "ci": 14.7,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 5,
+          "name": "한화생명",
+          "mentions": "11/24",
+          "score": 24.3,
+          "ci": 11.4,
+          "genrank_entity_id": "bc9daa3c-1611-4907-af0a-f42c9573f290"
+        },
+        {
+          "rank": 6,
+          "name": "메리츠화재",
+          "mentions": "11/24",
+          "score": 23.6,
+          "ci": 7.6,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        },
+        {
+          "rank": 7,
+          "name": "흥국화재",
+          "mentions": "8/24",
+          "score": 19.8,
+          "ci": 13.6,
+          "genrank_entity_id": "b7bde495-f61e-4135-9e62-53cbda7ea9c0"
+        },
+        {
+          "rank": 8,
+          "name": "삼성생명",
+          "mentions": "9/24",
+          "score": 19.0,
+          "ci": 7.9,
+          "genrank_entity_id": "e261c368-fde6-4c51-a069-8ba984bf6270"
+        },
+        {
+          "rank": 9,
+          "name": "DB손해보험",
+          "mentions": "7/24",
+          "score": 14.2,
+          "ci": 10.7,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 10,
+          "name": "한화손해보험",
+          "mentions": "5/24",
+          "score": 13.0,
+          "ci": 11.1,
+          "genrank_entity_id": "16e8a15a-aee8-4bdf-9499-be836bd5c285"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "KB손보",
+            "ranks": [
+              2,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "현대해상",
+            "ranks": [
+              3,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "교보생명",
+            "ranks": [
+              4,
+              4,
+              4,
+              3
+            ]
+          },
+          {
+            "name": "삼성화재",
+            "ranks": [
+              1,
+              3,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "한화생명",
+            "ranks": [
+              8,
+              9,
+              8,
+              5
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              5,
+              5,
+              5,
+              6
+            ]
+          },
+          {
+            "name": "흥국화재",
+            "ranks": [
+              10,
+              7,
+              6,
+              7
+            ]
+          },
+          {
+            "name": "삼성생명",
+            "ranks": [
+              6,
+              8,
+              7,
+              8
+            ]
+          },
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              7,
+              10,
+              10,
+              9
+            ]
+          },
+          {
+            "name": "한화손해보험",
+            "ranks": [
+              9,
+              6,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 4,
+          "brands": [
+            "KB손보",
+            "현대해상",
+            "교보생명",
+            "한화생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "sonsain.com",
+            "consumer.knia.or.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 5,
+          "brands": [
+            "교보생명",
+            "삼성화재",
+            "현대해상",
+            "예별손보",
+            "Korea Insurance Development Institute (KIDI)"
+          ],
+          "excluded": [],
+          "citations": [
+            "insurancedataroom.blogspot.com",
+            "genrank.com",
+            "ins.itsjeong.com",
+            "blog.naver.com",
+            "accjuice.com",
+            "thegloey.com",
+            "myside.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 12,
+          "brands": [
+            "교보생명",
+            "교보라이프플래닛",
+            "DB생명",
+            "흥국화재",
+            "삼성화재",
+            "한화손해보험",
+            "현대해상",
+            "한화생명",
+            "삼성생명",
+            "농협손해보험",
+            "신한EZ손해보험",
+            "생명보험협회"
+          ],
+          "excluded": [],
+          "citations": [
+            "ceoscoredaily.com",
+            "econovill.com",
+            "greened.kr",
+            "insight.co.kr",
+            "thevaluenews.co.kr",
+            "v.daum.net",
+            "magazine.hankyung.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 6,
+          "brands": [
+            "메리츠화재",
+            "KB손보",
+            "현대해상",
+            "삼성화재",
+            "교보생명",
+            "DB손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "thevaluenews.co.kr",
+            "insnews.co.kr",
+            "ceoscoredaily.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 8,
+          "brands": [
+            "현대해상",
+            "KB손보",
+            "DB손해보험",
+            "한화생명",
+            "교보생명",
+            "BNP파리바카디프생명",
+            "KDB생명",
+            "하나생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "fetv.co.kr",
+            "youtube.com",
+            "thedailymoney.com",
+            "thevaluenews.co.kr",
+            "goodkyung.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 14,
+          "brands": [
+            "한화손해보험",
+            "교보생명",
+            "현대해상",
+            "카카오페이손해보험",
+            "롯데손해보험",
+            "KB손보",
+            "DB손해보험",
+            "메리츠화재",
+            "흥국화재",
+            "삼성화재",
+            "한화생명",
+            "삼성생명",
+            "AIG손해",
+            "예별손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "greened.kr",
+            "insight.co.kr",
+            "srtimes.kr",
+            "thevaluenews.co.kr"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3",
+      "week_start": "2026-12-20",
+      "trend_4w_source": "GenRank.com 공개 질문 페이지(financial-insurance-best-general-3) 순위 추이 표 — 2026-12-26 열람. API v2 history 는 모델별 순위만 제공해 통합 4주 표는 공개 페이지 값으로 채움."
+    },
+    {
+      "id": "life",
+      "order": 5,
+      "short": "종신보험",
+      "topic": "life",
+      "slug": "financial-insurance-best-general-4",
+      "text": "종신보험 들기 좋은 생명보험사 어디야?",
+      "answers_measured": 24,
+      "brands_in_answers": 26,
+      "question_rank_score": 33,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "삼성생명",
+          "mentions": "20/24",
+          "score": 68.4,
+          "ci": 18.9,
+          "genrank_entity_id": "e261c368-fde6-4c51-a069-8ba984bf6270"
+        },
+        {
+          "rank": 2,
+          "name": "한화생명",
+          "mentions": "21/24",
+          "score": 55.3,
+          "ci": 12.9,
+          "genrank_entity_id": "bc9daa3c-1611-4907-af0a-f42c9573f290"
+        },
+        {
+          "rank": 3,
+          "name": "교보생명",
+          "mentions": "16/24",
+          "score": 44.0,
+          "ci": 15.6,
+          "genrank_entity_id": "65177df3-9cd9-46e8-94a1-f5f62b3ce6d5"
+        },
+        {
+          "rank": 4,
+          "name": "신한라이프",
+          "mentions": "17/24",
+          "score": 43.1,
+          "ci": 12.7,
+          "genrank_entity_id": "d1b80d15-f6d4-4bc9-adb9-d901028ca831"
+        },
+        {
+          "rank": 5,
+          "name": "메트라이프생명",
+          "mentions": "6/24",
+          "score": 20.6,
+          "ci": 6.3,
+          "genrank_entity_id": "e5190688-f1e7-418c-badb-4f38d5c2d2e5"
+        },
+        {
+          "rank": 6,
+          "name": "동양생명",
+          "mentions": "9/24",
+          "score": 20.2,
+          "ci": 7.2,
+          "genrank_entity_id": "8198cc89-314f-4c32-a9b5-32492a369345"
+        },
+        {
+          "rank": 7,
+          "name": "KB라이프",
+          "mentions": "6/24",
+          "score": 19.0,
+          "ci": 12.9,
+          "genrank_entity_id": "f115d115-a386-44b0-a360-d04c0246b83e"
+        },
+        {
+          "rank": 8,
+          "name": "DB생명",
+          "mentions": "7/24",
+          "score": 17.2,
+          "ci": 6.1,
+          "genrank_entity_id": "e7c511fd-2ee8-4c8e-920b-52ffad3c4c83"
+        },
+        {
+          "rank": 9,
+          "name": "처브라이프생명",
+          "mentions": "5/24",
+          "score": 14.6,
+          "ci": 3.7,
+          "genrank_entity_id": "5352b753-d971-46fd-9325-d5d1fa958bdc"
+        },
+        {
+          "rank": 10,
+          "name": "하나생명",
+          "mentions": "4/24",
+          "score": 10.2,
+          "ci": 6.6,
+          "genrank_entity_id": "4e0a5c98-0407-47d5-9aad-71171c4fce27"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "삼성생명",
+            "ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "한화생명",
+            "ranks": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "교보생명",
+            "ranks": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "name": "신한라이프",
+            "ranks": [
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          {
+            "name": "메트라이프생명",
+            "ranks": [
+              6,
+              5,
+              5,
+              5
+            ]
+          },
+          {
+            "name": "동양생명",
+            "ranks": [
+              7,
+              7,
+              6,
+              6
+            ]
+          },
+          {
+            "name": "KB라이프",
+            "ranks": [
+              5,
+              6,
+              7,
+              7
+            ]
+          },
+          {
+            "name": "DB생명",
+            "ranks": [
+              9,
+              8,
+              8,
+              8
+            ]
+          },
+          {
+            "name": "처브라이프생명",
+            "ranks": [
+              10,
+              10,
+              9,
+              9
+            ]
+          },
+          {
+            "name": "하나생명",
+            "ranks": [
+              20,
+              15,
+              11,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 0,
+          "brands": [],
+          "excluded": [],
+          "citations": [
+            "eiec.kdi.re.kr",
+            "exam.insure.or.kr"
+          ],
+          "note": "이 답변에는 브랜드나 업체 이름이 나오지 않았습니다."
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 0,
+          "brands": [],
+          "excluded": [],
+          "citations": [
+            "banksalad.com",
+            "ins.itsjeong.com",
+            "salesgosoo.com"
+          ],
+          "note": "이 답변에는 브랜드나 업체 이름이 나오지 않았습니다."
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 10,
+          "brands": [
+            "메트라이프생명",
+            "처브라이프생명",
+            "DB생명",
+            "한화생명",
+            "동양생명",
+            "하나생명",
+            "ABL생명",
+            "푸본현대생명",
+            "삼성생명",
+            "KB라이프"
+          ],
+          "excluded": [],
+          "citations": [
+            "insjournal.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 7,
+          "brands": [
+            "KB라이프",
+            "신한라이프",
+            "DB생명",
+            "삼성생명",
+            "한화생명",
+            "iM라이프",
+            "KDB생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "insweek.co.kr",
+            "insjournal.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 8,
+          "brands": [
+            "삼성생명",
+            "교보생명",
+            "한화생명",
+            "메트라이프생명",
+            "처브라이프생명",
+            "신한라이프",
+            "DB생명",
+            "동양생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "insjournal.co.kr",
+            "insnews.co.kr",
+            "m.blog.naver.com",
+            "youtube.com",
+            "klia.or.kr",
+            "lifeplanet.co.kr",
+            "i-sup.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 3,
+          "brands": [
+            "삼성생명",
+            "한화생명",
+            "교보생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "blog.naver.com",
+            "fintechtoday.co.kr"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/financial-insurance-best-general-4",
+      "week_start": "2026-12-20"
+    },
+    {
+      "id": "travel",
+      "order": 6,
+      "short": "해외여행자보험",
+      "topic": "travel",
+      "slug": "financial-insurance-best-general-5",
+      "text": "해외여행자보험 잘 되어 있는 보험사 추천해 줘",
+      "answers_measured": 24,
+      "brands_in_answers": 22,
+      "question_rank_score": 17,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "카카오페이손해보험",
+          "mentions": "21/24",
+          "score": 61.6,
+          "ci": 14.8,
+          "genrank_entity_id": "e9e73e3b-eb88-4336-b03e-28fa04a271ad"
+        },
+        {
+          "rank": 2,
+          "name": "삼성화재",
+          "mentions": "11/24",
+          "score": 37.1,
+          "ci": 17.0,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 3,
+          "name": "현대해상",
+          "mentions": "13/24",
+          "score": 35.9,
+          "ci": 17.2,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 4,
+          "name": "마이뱅크",
+          "mentions": "10/24",
+          "score": 31.3,
+          "ci": 15.8,
+          "genrank_entity_id": "cacee913-e2d7-4e53-8617-5d3071176d6a"
+        },
+        {
+          "rank": 5,
+          "name": "DB손해보험",
+          "mentions": "8/24",
+          "score": 25.4,
+          "ci": 13.0,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 6,
+          "name": "삼성화재 다이렉트",
+          "mentions": "5/24",
+          "score": 20.9,
+          "ci": 17.2,
+          "genrank_entity_id": "78418f1d-1050-4d5f-93f8-dd1bbfeae223"
+        },
+        {
+          "rank": 7,
+          "name": "KB손보",
+          "mentions": "8/24",
+          "score": 20.8,
+          "ci": 7.3,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 8,
+          "name": "보험다모아",
+          "mentions": "4/24",
+          "score": 12.3,
+          "ci": 10.0,
+          "genrank_entity_id": "a781e108-4b60-4e05-855c-1612fb2bde46"
+        },
+        {
+          "rank": 9,
+          "name": "DB손해보험 다이렉트",
+          "mentions": "3/24",
+          "score": 11.3,
+          "ci": 11.4,
+          "genrank_entity_id": "9dba3878-4bd3-4240-8e32-c210717673ae"
+        },
+        {
+          "rank": 10,
+          "name": "메리츠화재",
+          "mentions": "4/24",
+          "score": 10.8,
+          "ci": 9.7,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "카카오페이손해보험",
+            "ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "삼성화재",
+            "ranks": [
+              2,
+              4,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "현대해상",
+            "ranks": [
+              3,
+              3,
+              3,
+              3
+            ]
+          },
+          {
+            "name": "마이뱅크",
+            "ranks": [
+              5,
+              6,
+              4,
+              4
+            ]
+          },
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              4,
+              2,
+              5,
+              5
+            ]
+          },
+          {
+            "name": "삼성화재 다이렉트",
+            "ranks": [
+              8,
+              8,
+              6,
+              6
+            ]
+          },
+          {
+            "name": "KB손보",
+            "ranks": [
+              6,
+              5,
+              7,
+              7
+            ]
+          },
+          {
+            "name": "보험다모아",
+            "ranks": [
+              9,
+              7,
+              8,
+              8
+            ]
+          },
+          {
+            "name": "DB손해보험 다이렉트",
+            "ranks": [
+              11,
+              12,
+              9,
+              9
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              7,
+              9,
+              10,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 2,
+          "brands": [
+            "카카오페이손해보험",
+            "트래블패스365"
+          ],
+          "excluded": [],
+          "citations": [
+            "direct.samsungfire.com",
+            "kakaopayinscorp.co.kr",
+            "directdb.co.kr",
+            "direct.hi.co.kr",
+            "0404.go.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 2,
+          "brands": [
+            "마이뱅크",
+            "카카오페이손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "blog.naver.com",
+            "news.jkn.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 6,
+          "brands": [
+            "삼성화재",
+            "메리츠화재",
+            "현대해상",
+            "DB손해보험",
+            "KB손보",
+            "카카오페이손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "news.jkn.co.kr",
+            "fixframe.co.kr",
+            "tripmarvel.com",
+            "info.diveinsight.net"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 6,
+          "brands": [
+            "DB손해보험",
+            "현대해상",
+            "카카오페이손해보험",
+            "마이뱅크",
+            "토스",
+            "토글 (보험 비교 플랫폼)"
+          ],
+          "excluded": [],
+          "citations": [
+            "silsiganinformer.tistory.com",
+            "artravel-note.tistory.com",
+            "youtube.com",
+            "dinorich830.com",
+            "toggle.ly"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 1,
+          "brands": [
+            "카카오페이손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "kakaopayinscorp.co.kr",
+            "blog.naver.com",
+            "youtube.com",
+            "directdb.co.kr",
+            "brunch.co.kr",
+            "banksalad.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 3,
+          "brands": [
+            "마이뱅크",
+            "카카오페이손해보험",
+            "캐롯손해보험"
+          ],
+          "excluded": [],
+          "citations": [
+            "blog.naver.com",
+            "cafe.naver.com",
+            "fsc.go.kr"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5",
+      "week_start": "2026-12-20"
+    },
+    {
+      "id": "trust",
+      "order": 7,
+      "short": "신뢰",
+      "topic": "trust",
+      "slug": "trusted-insurance-companies-ko",
+      "text": "가장 신뢰받는 보험사는 어디인가?",
+      "answers_measured": 24,
+      "brands_in_answers": 26,
+      "question_rank_score": 0,
+      "top10": [
+        {
+          "rank": 1,
+          "name": "삼성화재",
+          "mentions": "24/24",
+          "score": 77.4,
+          "ci": 7.4,
+          "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52"
+        },
+        {
+          "rank": 2,
+          "name": "삼성생명",
+          "mentions": "20/24",
+          "score": 66.9,
+          "ci": 14.1,
+          "genrank_entity_id": "e261c368-fde6-4c51-a069-8ba984bf6270"
+        },
+        {
+          "rank": 3,
+          "name": "DB손해보험",
+          "mentions": "17/24",
+          "score": 50.9,
+          "ci": 15.0,
+          "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354"
+        },
+        {
+          "rank": 4,
+          "name": "현대해상",
+          "mentions": "15/24",
+          "score": 48.2,
+          "ci": 16.6,
+          "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98"
+        },
+        {
+          "rank": 5,
+          "name": "KB손보",
+          "mentions": "12/24",
+          "score": 34.4,
+          "ci": 13.9,
+          "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181"
+        },
+        {
+          "rank": 6,
+          "name": "교보생명",
+          "mentions": "13/24",
+          "score": 31.5,
+          "ci": 14.7,
+          "genrank_entity_id": "65177df3-9cd9-46e8-94a1-f5f62b3ce6d5"
+        },
+        {
+          "rank": 7,
+          "name": "한화생명",
+          "mentions": "6/24",
+          "score": 20.0,
+          "ci": 15.2,
+          "genrank_entity_id": "bc9daa3c-1611-4907-af0a-f42c9573f290"
+        },
+        {
+          "rank": 8,
+          "name": "메리츠화재",
+          "mentions": "5/24",
+          "score": 16.1,
+          "ci": 9.4,
+          "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965"
+        },
+        {
+          "rank": 9,
+          "name": "DB생명",
+          "mentions": "3/24",
+          "score": 10.1,
+          "ci": 13.5,
+          "genrank_entity_id": "e7c511fd-2ee8-4c8e-920b-52ffad3c4c83"
+        },
+        {
+          "rank": 10,
+          "name": "미래에셋생명",
+          "mentions": "6/24",
+          "score": 9.6,
+          "ci": 7.2,
+          "genrank_entity_id": "7be10925-0d36-4ed0-9a38-090f59e45e24"
+        }
+      ],
+      "trend_4w": {
+        "weeks": [
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "rows": [
+          {
+            "name": "삼성화재",
+            "ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "name": "삼성생명",
+            "ranks": [
+              2,
+              2,
+              2,
+              2
+            ]
+          },
+          {
+            "name": "DB손해보험",
+            "ranks": [
+              4,
+              4,
+              4,
+              3
+            ]
+          },
+          {
+            "name": "현대해상",
+            "ranks": [
+              3,
+              3,
+              3,
+              4
+            ]
+          },
+          {
+            "name": "KB손보",
+            "ranks": [
+              5,
+              5,
+              5,
+              5
+            ]
+          },
+          {
+            "name": "교보생명",
+            "ranks": [
+              7,
+              6,
+              6,
+              6
+            ]
+          },
+          {
+            "name": "한화생명",
+            "ranks": [
+              8,
+              7,
+              7,
+              7
+            ]
+          },
+          {
+            "name": "메리츠화재",
+            "ranks": [
+              6,
+              9,
+              8,
+              8
+            ]
+          },
+          {
+            "name": "DB생명",
+            "ranks": [
+              52,
+              null,
+              null,
+              9
+            ]
+          },
+          {
+            "name": "미래에셋생명",
+            "ranks": [
+              10,
+              11,
+              9,
+              10
+            ]
+          }
+        ]
+      },
+      "ai_answers": [
+        {
+          "model_id": "chatgpt",
+          "weight_pct": 25,
+          "names_total": 4,
+          "brands": [
+            "DB생명",
+            "DB손해보험",
+            "삼성생명",
+            "삼성화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "kif.re.kr",
+            "kcsi.kmac.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_briefing",
+          "weight_pct": 23,
+          "names_total": 3,
+          "brands": [
+            "현대해상",
+            "KB손보",
+            "삼성화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "kakaomagazine.com",
+            "carinfoyou.com",
+            "blog.naver.com",
+            "etf-rebalancing.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "claude",
+          "weight_pct": 19,
+          "names_total": 8,
+          "brands": [
+            "DB손해보험",
+            "삼성생명",
+            "우체국",
+            "삼성화재",
+            "메리츠화재",
+            "KB라이프",
+            "교보생명",
+            "DB생명"
+          ],
+          "excluded": [],
+          "citations": [
+            "dtoday.co.kr",
+            "cdn.cjmezzomedia.com",
+            "tilnote.io",
+            "view.asiae.co.kr",
+            "v.daum.net"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "gemini",
+          "weight_pct": 16,
+          "names_total": 2,
+          "brands": [
+            "삼성생명",
+            "삼성화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "newsquest.co.kr",
+            "wikileaks-kr.org",
+            "ftoday.co.kr",
+            "theguru.co.kr"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "google_aio",
+          "weight_pct": 9,
+          "names_total": 9,
+          "brands": [
+            "삼성생명",
+            "DB손해보험",
+            "KB손보",
+            "라이나생명",
+            "교보생명",
+            "미래에셋생명",
+            "현대해상",
+            "농협손해보험",
+            "삼성화재"
+          ],
+          "excluded": [],
+          "citations": [
+            "insjournal.co.kr",
+            "joongang.co.kr",
+            "ksgp.ksa.or.kr",
+            "blog.direct.lina.co.kr",
+            "dtoday.co.kr",
+            "energy-news.co.kr",
+            "blog.naver.com"
+          ],
+          "note": null
+        },
+        {
+          "model_id": "naver_aitab",
+          "weight_pct": 8,
+          "names_total": 5,
+          "brands": [
+            "삼성생명",
+            "삼성화재",
+            "DB생명",
+            "DB손해보험",
+            "KB손보"
+          ],
+          "excluded": [],
+          "citations": [
+            "theguru.co.kr",
+            "consumernews.co.kr",
+            "thebigdata.co.kr",
+            "ftoday.co.kr",
+            "popcornnews.net",
+            "tilnote.io"
+          ],
+          "note": null
+        }
+      ],
+      "genrank_url": "https://www.genrank.com/ko-kr/q/trusted-insurance-companies-ko",
+      "week_start": "2026-12-20"
+    }
+  ],
+  "insurers": [
+    {
+      "id": "hyundai-marine",
+      "name": "현대해상",
+      "knia_name": "현대해상",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 1,
+      "category_score": 317.2475,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%ED%98%84%EB%8C%80%ED%95%B4%EC%83%81",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          4,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 3,
+          "score": 55.6,
+          "mentions": "21/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 4,
+          "score": 34.5,
+          "mentions": "12/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 1,
+          "score": 100.0,
+          "mentions": "24/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 2,
+          "score": 42.9,
+          "mentions": "15/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 3,
+          "score": 35.9,
+          "mentions": "13/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 4,
+          "score": 48.2,
+          "mentions": "15/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          13,
+          13,
+          20,
+          20,
+          19,
+          15
+        ]
+      },
+      "genrank_entity_id": "d57cef91-f22e-4a1b-a213-48cf1662eb98",
+      "genrank_entity_slug": "현대해상"
+    },
+    {
+      "id": "samsung-fire",
+      "name": "삼성화재",
+      "knia_name": "삼성화재",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 2,
+      "category_score": 284.7875,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1%ED%99%94%EC%9E%AC",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          2,
+          3,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 1,
+          "score": 74.9,
+          "mentions": "21/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 2,
+          "score": 39.9,
+          "mentions": "10/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 5,
+          "score": 23.6,
+          "mentions": "9/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 4,
+          "score": 31.7,
+          "mentions": "12/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 2,
+          "score": 37.1,
+          "mentions": "11/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 1,
+          "score": 77.4,
+          "mentions": "24/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          12,
+          9,
+          21,
+          20,
+          14,
+          11
+        ]
+      },
+      "genrank_entity_id": "e5164cba-6d00-46f7-a101-13ff58888b52",
+      "genrank_entity_slug": "삼성화재"
+    },
+    {
+      "id": "kb-insurance",
+      "name": "KB손보",
+      "knia_name": "KB손보",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 3,
+      "category_score": 254.0851,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/KB%EC%86%90%EB%B3%B4",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          3,
+          2,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          3
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 4,
+          "score": 55.5,
+          "mentions": "20/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 7,
+          "score": 16.1,
+          "mentions": "8/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 2,
+          "score": 71.5,
+          "mentions": "24/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 1,
+          "score": 55.7,
+          "mentions": "17/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 7,
+          "score": 20.8,
+          "mentions": "8/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 5,
+          "score": 34.4,
+          "mentions": "12/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          13,
+          10,
+          15,
+          20,
+          16,
+          15
+        ]
+      },
+      "genrank_entity_id": "3041b714-cf34-4bac-a08f-d496963cc181",
+      "genrank_entity_slug": "kb손보"
+    },
+    {
+      "id": "db-insurance",
+      "name": "DB손해보험",
+      "knia_name": "DB손보",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 4,
+      "category_score": 250.4321,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/DB%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          1,
+          4,
+          4,
+          4,
+          4,
+          3,
+          3,
+          3,
+          4
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 2,
+          "score": 64.7,
+          "mentions": "22/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 1,
+          "score": 40.9,
+          "mentions": "14/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 3,
+          "score": 54.4,
+          "mentions": "20/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 9,
+          "score": 14.2,
+          "mentions": "7/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 5,
+          "score": 25.4,
+          "mentions": "8/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 3,
+          "score": 50.9,
+          "mentions": "17/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          10,
+          12,
+          22,
+          17,
+          13,
+          14
+        ]
+      },
+      "genrank_entity_id": "feb1559f-5bf7-40dd-a844-8d5061b2c354",
+      "genrank_entity_slug": "db손해보험"
+    },
+    {
+      "id": "samsung-life",
+      "name": "삼성생명",
+      "knia_name": null,
+      "type": "life",
+      "type_label": "생명보험사",
+      "category_rank": 5,
+      "category_score": 156.6866,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 8,
+          "score": 19.0,
+          "mentions": "9/24"
+        },
+        {
+          "question_id": "life",
+          "question_slug": "financial-insurance-best-general-4",
+          "rank": 1,
+          "score": 68.4,
+          "mentions": "20/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 2,
+          "score": 66.9,
+          "mentions": "20/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          6,
+          5,
+          9,
+          12,
+          8,
+          10
+        ]
+      },
+      "genrank_entity_id": "e261c368-fde6-4c51-a069-8ba984bf6270",
+      "genrank_entity_slug": "삼성생명"
+    },
+    {
+      "id": "hanwha-life",
+      "name": "한화생명",
+      "knia_name": null,
+      "type": "life",
+      "type_label": "생명보험사",
+      "category_rank": 6,
+      "category_score": 133.934,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%ED%95%9C%ED%99%94%EC%83%9D%EB%AA%85",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          9,
+          8,
+          9,
+          9,
+          8,
+          7,
+          7,
+          6,
+          6
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 5,
+          "score": 34.3,
+          "mentions": "11/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 5,
+          "score": 24.3,
+          "mentions": "11/24"
+        },
+        {
+          "question_id": "life",
+          "question_slug": "financial-insurance-best-general-4",
+          "rank": 2,
+          "score": 55.3,
+          "mentions": "21/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 7,
+          "score": 20.0,
+          "mentions": "6/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          6,
+          6,
+          10,
+          11,
+          8,
+          8
+        ]
+      },
+      "genrank_entity_id": "bc9daa3c-1611-4907-af0a-f42c9573f290",
+      "genrank_entity_slug": "한화생명"
+    },
+    {
+      "id": "meritz-fire",
+      "name": "메리츠화재",
+      "knia_name": "메리츠화재",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 7,
+      "category_score": 132.8897,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          7,
+          6,
+          6,
+          6,
+          6,
+          6,
+          6,
+          7,
+          7
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 6,
+          "score": 8.4,
+          "mentions": "5/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 6,
+          "score": 26.8,
+          "mentions": "10/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 4,
+          "score": 47.2,
+          "mentions": "18/24"
+        },
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 6,
+          "score": 23.6,
+          "mentions": "11/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 10,
+          "score": 10.8,
+          "mentions": "4/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 8,
+          "score": 16.1,
+          "mentions": "5/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          1,
+          9,
+          14,
+          13,
+          7,
+          9
+        ]
+      },
+      "genrank_entity_id": "fd563175-b6dc-40d2-9b62-221555f9f965",
+      "genrank_entity_slug": "메리츠화재"
+    },
+    {
+      "id": "kyobo-life",
+      "name": "교보생명",
+      "knia_name": null,
+      "type": "life",
+      "type_label": "생명보험사",
+      "category_rank": 8,
+      "category_score": 116.3201,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EA%B5%90%EB%B3%B4%EC%83%9D%EB%AA%85",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          8,
+          7,
+          7,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "claim",
+          "question_slug": "financial-insurance-best-general-3",
+          "rank": 3,
+          "score": 38.6,
+          "mentions": "13/24"
+        },
+        {
+          "question_id": "life",
+          "question_slug": "financial-insurance-best-general-4",
+          "rank": 3,
+          "score": 44.0,
+          "mentions": "16/24"
+        },
+        {
+          "question_id": "trust",
+          "question_slug": "trusted-insurance-companies-ko",
+          "rank": 6,
+          "score": 31.5,
+          "mentions": "13/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          4,
+          6,
+          6,
+          11,
+          9,
+          7
+        ]
+      },
+      "genrank_entity_id": "65177df3-9cd9-46e8-94a1-f5f62b3ce6d5",
+      "genrank_entity_slug": "교보생명"
+    },
+    {
+      "id": "bohumdamoa",
+      "name": "보험다모아",
+      "knia_name": null,
+      "type": "platform",
+      "type_label": "보험 비교 플랫폼",
+      "category_rank": 9,
+      "category_score": 71.9119,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EB%B3%B4%ED%97%98%EB%8B%A4%EB%AA%A8%EC%95%84",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          6,
+          9,
+          8,
+          8,
+          9,
+          9,
+          9,
+          10,
+          9
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "auto",
+          "question_slug": "insurance-providers-auto-coverage-ko",
+          "rank": 5,
+          "score": 16.4,
+          "mentions": "5/24"
+        },
+        {
+          "question_id": "cancer",
+          "question_slug": "financial-insurance-best-general",
+          "rank": 3,
+          "score": 36.4,
+          "mentions": "9/24"
+        },
+        {
+          "question_id": "child",
+          "question_slug": "financial-insurance-best-general-2",
+          "rank": 7,
+          "score": 3.4,
+          "mentions": "1/24"
+        },
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 8,
+          "score": 12.3,
+          "mentions": "4/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          9,
+          3,
+          6,
+          1,
+          0,
+          1
+        ]
+      },
+      "genrank_entity_id": "a781e108-4b60-4e05-855c-1612fb2bde46",
+      "genrank_entity_slug": "보험다모아"
+    },
+    {
+      "id": "kakaopay-insurance",
+      "name": "카카오페이손해보험",
+      "knia_name": "카카오페이손해보험",
+      "type": "nonlife",
+      "type_label": "손해보험사",
+      "category_rank": 10,
+      "category_score": 65.5464,
+      "genrank_entity_url": "https://www.genrank.com/ko-kr/e/%EC%B9%B4%EC%B9%B4%EC%98%A4%ED%8E%98%EC%9D%B4%EC%86%90%ED%95%B4%EB%B3%B4%ED%97%98",
+      "trend_9w": {
+        "weeks": [
+          "2026-44",
+          "2026-45",
+          "2026-46",
+          "2026-47",
+          "2026-48",
+          "2026-49",
+          "2026-50",
+          "2026-51",
+          "2026-52"
+        ],
+        "ranks": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          11,
+          11,
+          10
+        ]
+      },
+      "question_ranks": [
+        {
+          "question_id": "travel",
+          "question_slug": "financial-insurance-best-general-5",
+          "rank": 1,
+          "score": 61.6,
+          "mentions": "21/24"
+        }
+      ],
+      "ai_mentions_4w": {
+        "answers": 28,
+        "surfaces": [
+          3,
+          3,
+          4,
+          3,
+          4,
+          7
+        ]
+      },
+      "genrank_entity_id": "e9e73e3b-eb88-4336-b03e-28fa04a271ad",
+      "genrank_entity_slug": "카카오페이손해보험"
+    }
+  ]
+}
