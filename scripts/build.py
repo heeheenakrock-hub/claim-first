@@ -29,7 +29,7 @@ from pathlib import Path
 APP = Path(__file__).resolve().parent.parent
 DATA = APP / "data"
 SITE_URL = os.environ.get("SITE_URL", "http://localhost:4173").rstrip("/")
-BUILT_AT = "2026-12-25"
+BUILT_AT = "2026-12-28"
 
 # ────────────────────────────────────────────────────────────── data ──
 snap = json.loads((DATA / "genrank_snapshot.json").read_text(encoding="utf-8"))
@@ -364,6 +364,7 @@ def masthead(root, current=""):
       <span class="brand-sub">Claim First</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
+      {nav("index.html#claim-lab", "90초 검증", "lab")}
       {nav("index.html#questions", "질문 7", "questions")}
       {nav("index.html#insurers", "보험사 10", "insurers")}
       {nav("compare.html", "2사 대조", "compare")}
@@ -406,6 +407,7 @@ def footer(root):
 <script src="{root}data/knia_disclosure.js"></script>
 <script src="{root}data/genrank_adapter.js"></script>
 <script src="{root}assets/site.js"></script>
+<script src="{root}assets/claim-lab.js"></script>
 </body>
 </html>
 """
@@ -456,6 +458,30 @@ def page_home():
     out.append(masthead(root, "questions"))
     out.append('<main id="main">')
 
+    # Start with a concrete decision moment, then offer the original research pages.
+    out.append("""
+<section id="claim-lab" class="wrap cl-lab" aria-label="90초 보험 청구 검증">
+  <div class="cl-panel">
+    <div class="cl-intro">
+      <div>
+        <p class="kicker">청구부터 묻는다 · 90초 증거 확인표</p>
+        <h1 class="display">보험사에 전화하기 전,<br><strong>무엇을 물어볼까?</strong></h1>
+        <p>갱신 견적을 받았거나 처음 보험금을 청구하려는 순간, AI가 언급한 보험사와 실제 공시를 확인하고 내 문의 문구까지 만들어 보세요.</p>
+      </div>
+      <aside><b>추천 점수가 놓친 질문을 찾습니다.</b><br>보험사가 더 좋거나 지급 확률이 높다고 판단하지 않습니다. 계약별 약관과 확인할 행동을 연결하는 정보 도구입니다.<br><a href="#questions">전체 질문·데이터 살펴보기 ↓</a></aside>
+    </div>
+    <div class="cl-controls">
+      <label for="cl-scenario">1. 지금 상황<select id="cl-scenario"><option value="renewal">갱신·가입 직전</option><option value="claim">청구하기 직전</option><option value="delay">청구 지연·거절 통보</option></select></label>
+      <label for="cl-insurer">2. 확인할 회사<select id="cl-insurer"><option value="kb-insurance">KB손보</option></select></label>
+      <label for="cl-concern">3. 가장 궁금한 것<select id="cl-concern"><option value="denial">부지급·보장 제외</option><option value="speed">지급 지연</option><option value="complaint">이의제기·민원</option></select></label>
+      <label for="cl-product">4. 공시 구분<select id="cl-product"><option value="long">장기보험</option><option value="auto">자동차보험</option></select></label>
+    </div>
+    <div id="cl-result"><p>선택한 자료를 불러오는 중입니다.</p><noscript>JavaScript를 활성화하면 맞춤 확인표를 사용할 수 있습니다. 아래 원본 데이터와 질문은 그대로 읽을 수 있습니다.</noscript></div>
+    <p id="cl-status" role="status" aria-live="polite"></p>
+    <p id="cl-saved" class="cl-privacy">선택값과 완료 체크 외 정보는 입력하지 않습니다.</p>
+  </div>
+</section>
+""")
     # hero
     claim_q = Q_BY_ID["claim"]
     claim_top1 = claim_q["top10"][0]
@@ -464,7 +490,7 @@ def page_home():
 <section class="wrap hero">
   <div>
     <p class="kicker">보험 · AI 추천을 공시로 되묻다</p>
-    <h1 class="display">AI가 고른 보험사,<br><em>청구</em>는 잘해 줬을까?</h1>
+    <h2 class="display" style="font-size:clamp(30px,4vw,48px)">AI가 고른 보험사,<br><em>청구</em>는 잘해 줬을까?</h2>
     <p class="lede">GenRank.com은 AI 6곳에 보험 질문 7개를 묻고 보험사 순위를 매깁니다. 손해보험협회는 회사별 보험금 부지급률과 민원, 지급기간을 공시합니다. 이 둘을 같은 자리에 놓고 봅니다. 순위를 다시 보여 주려는 게 아니라, AI 추천을 공시로 되묻기 위해서입니다.</p>
     <div class="hero-actions">
       <a class="btn" href="q/{e(claim_q["slug"])}.html">청구 질문부터 보기 →</a>
@@ -981,6 +1007,7 @@ def page_insurer(ins):
         <span class="tag tag-ink">{e(ins["type_label"])}</span>
         <span class="tag">AI 질문 {len(ins["question_ranks"])}개에서 상위 10위</span>
         <span class="tag"><a href="{e(ins["genrank_entity_url"])}" rel="noopener" target="_blank">GenRank.com 브랜드 페이지 →</a></span>
+        <a class="btn btn-sm" href="../index.html?company={e(ins["id"])}#claim-lab">이 회사 문의 확인표 만들기 →</a>
       </div>
     </div>
     <div class="rankbox">
