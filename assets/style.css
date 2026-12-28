@@ -475,3 +475,63 @@ details.ans[open] summary .plus{color:var(--seal)}
   .cmp-table td.d{font-size:11.5px}
   .cmp-table .rowh{font-size:11.5px}
 }
+
+/* Claim First v2 — personal evidence worksheet, designed as an editorial foldout. */
+.cl-lab{margin:32px auto 44px;scroll-margin-top:18px}
+.cl-panel{border:1px solid #d7d0c4;background:#fffdf8;padding:clamp(17px,3.2vw,38px);box-shadow:0 14px 35px #2a20120c}
+.cl-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.75fr);gap:28px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.cl-intro h1{font-family:var(--serif);font-size:clamp(31px,4vw,52px);line-height:1.23;margin:12px 0}
+.cl-intro p{max-width:48ch;color:var(--ink-2);line-height:1.65}
+.cl-intro strong{color:var(--seal)}
+.cl-intro aside{padding-left:18px;border-left:1px solid var(--rule);font-size:14px}
+.cl-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.cl-controls label{font-size:12px;font-weight:600;display:grid;gap:6px;line-height:1.5;min-width:0}
+.cl-controls select{min-width:0;width:100%;background:#fff;border:1px solid #b1a99b;color:var(--ink);min-height:46px;padding:7px 9px;font:inherit;font-size:15px;border-radius:4px}
+.cl-controls select:focus-visible,.cl-tick input:focus-visible,.cl-actions button:focus-visible{outline:3px solid #a8362a;outline-offset:3px}
+.cl-result-head{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:24px 0 18px}
+.cl-result-head h2{font:700 clamp(22px,3vw,34px)/1.3 var(--serif);margin:9px 0}
+.cl-result-head p:not(.kicker){font-size:14px;color:var(--muted)}
+.cl-number{text-align:right;border-left:1px solid var(--rule);padding-left:16px;flex:0 0 auto}
+.cl-number span,.cl-number small{display:block;font-size:11px;color:var(--muted)}
+.cl-number strong{font:700 32px/1.45 var(--serif)}
+.cl-evidence{display:grid;grid-template-columns:1fr 1fr;gap:0;border-bottom:1px solid var(--rule);border-top:1px solid var(--rule)}
+.cl-evidence article{min-width:0;padding:18px 20px 18px 0;line-height:1.62}
+.cl-evidence article+article{border-left:1px solid var(--rule);padding:18px 0 18px 20px}
+.cl-evidence h3{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--seal)}
+.cl-evidence p{font-size:14px;margin:8px 0}
+.cl-evidence a{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cl-figure{font-family:var(--serif);font-weight:700;font-size:clamp(19px,2.4vw,25px)!important;line-height:1.38}
+.cl-discovery{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;background:#efece3;align-items:center;padding:17px;margin:16px 0}
+.cl-discovery span{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted)}
+.cl-discovery strong{font:700 34px/1 var(--serif);white-space:nowrap;color:var(--seal)}
+.cl-discovery p{font-size:13px;line-height:1.62}
+.cl-check{margin:22px 0}
+.cl-check-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px}
+.cl-check-head h3{font-size:17px}
+.cl-check-head strong{font-size:13px;color:var(--seal)}
+.cl-check progress{width:100%;height:8px;accent-color:var(--seal);display:block;margin-bottom:8px}
+.cl-tick{display:flex;gap:12px;align-items:flex-start;cursor:pointer;border-bottom:1px solid var(--rule);padding:13px 0;font-size:15px;line-height:1.55}
+.cl-tick input{width:20px;height:20px;margin:2px 0;flex:0 0 20px;accent-color:var(--seal)}
+.cl-tick small{font-size:11px;color:var(--muted);margin-right:9px}
+.cl-tick input:checked+span{color:var(--muted);text-decoration:line-through}
+.cl-check .tiny{margin-top:10px;color:var(--muted)}
+.cl-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cl-actions .btn{min-height:44px;justify-content:center}
+.cl-link{border:0;background:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px}
+.cl-notice{padding:9px 12px;background:#f1e8db;border-left:3px solid var(--seal);font-size:13px;margin-bottom:12px}
+.cl-lab #cl-status{min-height:1.6em;margin-top:8px;font-size:13px;color:#7c2a20}
+.cl-lab .cl-privacy{color:var(--muted);font-size:12px;line-height:1.6;margin-top:3px}
+@media(max-width:750px){.cl-intro{grid-template-columns:1fr;gap:13px}.cl-intro aside{border-left:0;padding:0}.cl-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-evidence{grid-template-columns:1fr}.cl-evidence article,.cl-evidence article+article{padding:14px 0;border-left:0}.cl-evidence article+article{border-top:1px solid var(--rule)}}
+@media(max-width:430px){.cl-panel{padding:15px}.cl-intro h1{font-size:30px}.cl-result-head{align-items:flex-start}.cl-number{padding-left:8px}.cl-number strong{font-size:26px}.cl-controls{gap:12px 8px}.cl-controls select{font-size:14px}.cl-discovery{grid-template-columns:1fr}.cl-actions .btn{flex:1 1 100%}.cl-link{width:100%}}
+@media print{.cl-controls,.cl-actions,.cl-status{display:none!important}.cl-panel{border:0;box-shadow:none}}
+
+
+.cl-models{border-block:1px solid var(--rule);padding:14px 0;margin:14px 0}
+.cl-models h3{font:700 16px/1.4 var(--serif);margin-bottom:10px}
+.cl-models ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;padding:0}
+.cl-models li{min-width:0;font-size:13px;line-height:1.6;padding:6px 0}
+.cl-models span{display:inline-block;width:18px;height:18px;font-size:12px;text-align:center;line-height:18px;border-radius:50%}
+.cl-yes{background:#e3ede2;color:#23572b}.cl-no{background:#ece8df;color:#51493d}
+.cl-models small{display:block;font-size:11px;color:var(--muted);margin-left:22px}
+.cl-models p{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.6}
+@media(max-width:540px){.cl-models ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
