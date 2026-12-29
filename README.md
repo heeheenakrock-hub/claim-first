@@ -20,6 +20,30 @@ GenRank.com이 AI 6곳에 물어 매주 매기는 **보험 카테고리 추천 �
 
 ---
 
+## v4 — 고객 중심 확인 노트 (2026-12-29)
+
+심사평의 낮은 항목(독창성, 사용자와 문제, 디자인, 데이터의 새 쓰임, 안정성)을 기준으로 다섯 번의 개선·검토를 수행했습니다. 순위 해석을 먼저 요구하지 않는 고객 흐름으로 바꿨습니다.
+
+| 개선 | 고객이 직접 하는 행동 | 구현 근거 |
+|---|---|---|
+| 1. 상황 중심 UX | 가입/갱신, 청구, 지연·거절 중 고르고 회사와 질문만 선택 | 단계형 입력과 원클릭 상황 예시 3개 |
+| 2. 데이터 기반 질문 전환 실험 | 같은 AI의 가입 질문 vs 청구 질문에서 이름의 등장 여부를 비교 | 동일 주·모델 ID로 짝짓기, 6→1 실제 예시, 다른 질문의 전환도 펼쳐 확인 |
+| 3. 소비자 보호와 행동 중심 | 공시 범위를 직접 고르고, 약관·문의 절차를 체크 | 누락 공시 안내, 상품 전용 수치로 오인 방지, 상황별 문의 노트와 원문 |
+| 4. 디자인 및 모바일 | 큰 숫자로 변화 확인, 터치 가능한 버튼, 진행 표시 | 밝은 종이·짙은 녹색 대비, 600px 이하 1열, 350px부터 추가 최적화, 접근성 레이블·포커스·모션 설정 |
+| 5. 재방문과 신뢰 | 확인함에 여러 노트를 저장·재열기·복사·다운로드·인쇄 | 날짜별 측정 자료, 새 주의 체크 초기화 안내, 로컬 저장만 사용, API 실패 시 저장본 표시 |
+
+**사용자의 실제 첫 행동:** 홈페이지 → ‘여행 가기 전’ 예시 → 6/6에서 1/6으로 바뀐 응답을 각 AI별로 확인 → 공시 범위를 확인 → 약관/서류/문의 체크 → 확인함에 저장. 동일 모델 6개에서 5개는 여행보험 질문의 표시 목록에 등장했으나 청구 질문에는 이름이 없습니다. 이 차이는 보험금 지급 가능성이나 품질 평가가 아닙니다. [여행 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5) · [청구 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3)
+
+**재현 가능한 실행 및 테스트**
+- 새 홈은 `experience.template.txt`, `experience.css`, `experience.js`, `build_experience.py`로 구성되어 `index.html`로 빌드합니다. 홈의 CSS/JS는 HTML에 포함해 구버전 캐시와 새 문서가 섞이지 않도록 했습니다. 원래 상세 질문/보험사 분석 페이지도 유지했습니다.
+- `python3 build_experience.py` — 새 메인 홈 빌드.
+- `node test_experience.js` — 60개 AI 질문 전환, 540개 공시 범위/관심 항목 조합, 1,620개 상황별 확인표를 검증.
+- `python3 scripts/verify.py` — 기존 21개 페이지의 링크·출처·메타·보안 검사.
+- `python3 test_experience_ui.py` — Playwright와 Chromium이 설치된 환경에서 모바일 320/390px, 태블릿 768px, 데스크톱 1440px E2E 조작 확인. (로컬 브라우저가 없는 환경이면 코드 검증과 실제 배포 브라우저 검증을 구분해야 합니다.)
+- 원래 상세 페이지를 다시 생성하거나 API 스냅샷을 갱신할 때: 기존 `scripts/build.py` 실행 후 반드시 `python3 build_experience.py`로 새 홈을 재생성하세요.
+
+**API 경로**: https://www.genrank.com/api/v2 기준 `/runs`, `/categories/services-financial-insurance/questions`, `/questions/results`, `/questions/{slug}/history`, `/categories/services-financial-insurance/rankings`, `/categories/services-financial-insurance/history`, `/entities/search`, `/entities/{id}/overview`. API 키는 서버 환경변수 외 화면·저장소에 포함하지 않습니다.
+
 ## v3 — 질문 전환 실험 (2026-12-29)
 
 이전 버전은 두 종류의 순위를 비교하는 데서 출발했습니다. 이번에는 **같은 AI의 같은 측정 주에 질문만 바꾸었을 때 어떤 보험사 이름이 사라지거나 생기는지** 직접 재현하는 도구로 바꿨습니다. 사용자 입력: 회사 / 기존 질문 / 청구 상황 / 관심 지표 / 공시 구분. AI의 새 답변을 생성하거나 임의로 보완하지 않습니다.
