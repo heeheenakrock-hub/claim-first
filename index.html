@@ -51,21 +51,27 @@
   <div class="cl-panel">
     <div class="cl-intro">
       <div>
-        <p class="kicker">청구부터 묻는다 · 90초 증거 확인표</p>
-        <h1 class="display">보험사에 전화하기 전,<br><strong>무엇을 물어볼까?</strong></h1>
-        <p>갱신 견적을 받았거나 처음 보험금을 청구하려는 순간, AI가 언급한 보험사와 실제 공시를 확인하고 내 문의 문구까지 만들어 보세요.</p>
+        <p class="kicker">청구부터 묻는다 · 질문 전환 실험</p>
+        <h1 class="display">AI에게 질문을 바꾸면,<br><strong>같은 보험사가 남을까?</strong></h1>
+        <p>가입을 물었을 때 등장한 보험사가 청구를 물었을 때도 등장하는지, 같은 측정 주의 AI 답변을 쌍으로 비교해 보세요. 결과는 문의할 근거로 바뀝니다.</p>
       </div>
-      <aside><b>추천 점수가 놓친 질문을 찾습니다.</b><br>보험사가 더 좋거나 지급 확률이 높다고 판단하지 않습니다. 계약별 약관과 확인할 행동을 연결하는 정보 도구입니다.<br><a href="#questions">전체 질문·데이터 살펴보기 ↓</a></aside>
+      <aside><b>추천 순위를 다시 매기지 않습니다.</b><br>보험사가 더 좋거나 지급 확률이 높다고 판단하지 않습니다. 계약별 약관과 확인할 행동을 연결하는 정보 도구입니다.<br><a href="#questions">전체 질문·데이터 살펴보기 ↓</a></aside>
+    </div>
+    <div class="cl-static"><span>이번 측정 주 실제 발견</span><strong>6/6 → 1/6</strong><p>여행자보험 질문에서 청구 질문으로 바꾸자, 카카오페이손해보험이 등장하던 동일 AI 답변 5개에서 이름이 빠졌습니다. <a href="https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5">여행 질문</a> · <a href="https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3">청구 질문</a><small>출처: GenRank.com · 2026-12-20 측정 · 표시 목록 비교, 품질이나 지급 확률 아님</small></p></div>
+    <div class="cl-quick" aria-label="실험 예시">
+      <span>먼저 해보기</span><button type="button" data-example="travel">여행보험 · 카카오페이손해보험</button><button type="button" data-example="child">어린이보험 · KB손보</button><button type="button" data-example="auto">자동차 · DB손해보험</button>
     </div>
     <div class="cl-controls">
       <label for="cl-scenario">1. 지금 상황<select id="cl-scenario"><option value="renewal">갱신·가입 직전</option><option value="claim">청구하기 직전</option><option value="delay">청구 지연·거절 통보</option></select></label>
       <label for="cl-insurer">2. 확인할 회사<select id="cl-insurer"><option value="kb-insurance">KB손보</option></select></label>
       <label for="cl-concern">3. 가장 궁금한 것<select id="cl-concern"><option value="denial">부지급·보장 제외</option><option value="speed">지급 지연</option><option value="complaint">이의제기·민원</option></select></label>
-      <label for="cl-product">4. 공시 구분<select id="cl-product"><option value="long">장기보험</option><option value="auto">자동차보험</option></select></label>
+      <label for="cl-base">4. 기존에 물어본 질문<select id="cl-base"><option value="auto">자동차보험 추천</option><option value="cancer">암보험 가입</option><option value="child">어린이보험 추천</option><option value="life">종신보험 가입</option><option value="travel">해외여행자보험 추천</option><option value="trust">신뢰받는 보험사</option></select></label><label for="cl-product">5. 공시 구분<select id="cl-product"><option value="long">장기보험</option><option value="auto">자동차보험</option></select></label>
     </div>
     <div id="cl-result"><p>선택한 자료를 불러오는 중입니다.</p><noscript>JavaScript를 활성화하면 맞춤 확인표를 사용할 수 있습니다. 아래 원본 데이터와 질문은 그대로 읽을 수 있습니다.</noscript></div>
-    <p id="cl-status" role="status" aria-live="polite"></p>
+    <p id="cl-status" role="status" aria-live="polite"></p><p id="cl-data-source" class="cl-privacy">저장된 측정 주 데이터 · 실시간 변동이 아닙니다.</p>
     <p id="cl-saved" class="cl-privacy">선택값과 완료 체크 외 정보는 입력하지 않습니다.</p>
+    <section id="cl-journal" class="cl-journal" aria-label="내 확인함"><h2>내 확인함</h2><p>확인표를 여러 개 보관하고 다시 열어 체크하세요. 선택값과 체크만 기기에 저장합니다.</p><div id="cl-journal-list">저장된 확인표를 불러오는 중입니다.</div></section>
+    <details class="cl-proof"><summary>이 실험에서 실제 확인한 사례와 계산 방식</summary><p>위의 측정 주 실제 발견은 데이터 스냅샷에서 자동 계산합니다. 이는 질문마다 공개 응답의 표시 목록이 달라지는 현상을 뜻하며 보험금 지급 가능성이나 브랜드 품질이 아닙니다.</p><p><a href="https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5">여행 질문 원문</a> · <a href="https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3">청구 질문 원문</a>. 같은 모델 ID를 가진 응답만 쌍으로 비교하며, 두 질문 중 하나에 자료가 없으면 해당 모델은 분모에서 제외합니다.</p></details>
   </div>
 </section>
 
@@ -334,7 +340,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <span>청구부터 묻는다 · CLAIM FIRST · 2026-12-28 빌드</span>
+      <span>청구부터 묻는다 · CLAIM FIRST · 2026-12-29 빌드</span>
       <span>GenRank.com 데이터 이용약관에 따른 출처 표기: Source: GenRank.com</span>
     </div>
   </div>

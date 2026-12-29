@@ -20,6 +20,17 @@ GenRank.com이 AI 6곳에 물어 매주 매기는 **보험 카테고리 추천 �
 
 ---
 
+## v3 — 질문 전환 실험 (2026-12-29)
+
+이전 버전은 두 종류의 순위를 비교하는 데서 출발했습니다. 이번에는 **같은 AI의 같은 측정 주에 질문만 바꾸었을 때 어떤 보험사 이름이 사라지거나 생기는지** 직접 재현하는 도구로 바꿨습니다. 사용자 입력: 회사 / 기존 질문 / 청구 상황 / 관심 지표 / 공시 구분. AI의 새 답변을 생성하거나 임의로 보완하지 않습니다.
+
+- 실제 검증 사례: 2026-52 여행자보험 추천 질문에서 카카오페이손해보험은 동일 AI 6개 모두에 등장, 청구 질문에서 1개 등장. 5개는 등장→미등장. [여행 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5) · [청구 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3)
+- 같은 모델 ID가 있는 공개 목록만 짝지어 계산. 10개 브랜드 × 6개 기준 질문 = 60가지 전환 조합 검증. 이는 품질·가입 적합성·보험금 지급 확률 의미가 아닙니다.
+- 한 번 눌러 여행/어린이/자동차 예시 → AI별 등장/미등장 원문 → 선택 공시 → 상황별 질문과 체크리스트 → 복사·다운로드·공유·확인함 보관. 확인함에 여러 건을 보관하고 재방문 시 다시 열어 체크. 다른 측정 주에는 체크 초기화 안내.
+- 개인정보를 받거나 외부 전송하지 않습니다. 저장된 API 스냅샷, API 연결 성공/실패 시 현재 데이터 상태와 측정 주 표시.
+
+**API 경로 (GET, https://www.genrank.com/api/v2):** `/runs`, `/categories/services-financial-insurance/questions`, `/questions/results`, `/questions/{slug}/history`, `/categories/services-financial-insurance/rankings`, `/categories/services-financial-insurance/history`, `/entities/search`, `/entities/{id}/overview`. 구현: `scripts/fetch_genrank.py`.
+
 ## v2 — 청구 전 90초 증거 확인표 (2026-12-28)
 
 갱신·가입 직전, 청구 직전, 지연·거절 통지를 받은 소비자가 첫 화면에서 회사·공시 구분·걱정 항목을 고르면 AI의 실제 청구 질문 결과와 공시 수치, 기준일 및 원문 링크를 대조합니다. 문의 시 필요한 네 가지 확인 항목을 만들어 체크하고, 출처를 포함한 문의 문구 복사 또는 텍스트 다운로드를 제공합니다. AI 서비스별 실제 답변 목록의 브랜드 언급 여부를 제시하고, 같은 조건을 여는 링크를 복사할 수 있습니다. 링크에는 사용자가 선택한 공개 회사·상황·관심 지표만 포함되고 체크 상태는 포함하지 않습니다. 선택과 완료 체크는 이 브라우저에만 보관되며 측정 주가 바뀌면 다시 확인합니다(개인정보 입력·전송 없음).
