@@ -88,7 +88,7 @@ def main():
 
     # 2) every html page
     html_files = sorted(list(APP.glob("*.html")) + list((APP / "q").glob("*.html")) + list((APP / "insurer").glob("*.html")))
-    ok(len(html_files) == 21, f"html count {len(html_files)} != 21")
+    ok(len(html_files) == 22, f"html count {len(html_files)} != 22")
     for f in html_files:
         txt = f.read_text(encoding="utf-8")
         p = LinkParser()
