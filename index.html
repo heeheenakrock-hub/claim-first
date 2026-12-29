@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>청구부터 묻는다 | 가입 추천과 보험금 청구, 같은 답일까?</title>
-<meta name="description" content="같은 AI에게 가입 추천과 청구를 물었을 때 응답이 어떻게 달라지는지 직접 비교하고, 약관·공시·문의 체크리스트를 만드는 서비스. 출처: GenRank.com.">
+<title>내일 출국? 여행보험 청구 리허설 | 청구부터 묻는다</title>
+<meta name="description" content="여행 출국 전 병원비·수하물·항공편 지연 상황을 연습하고, 확인하지 못한 약관 질문을 모아 보험사 문의문을 만드는 무료 도구. 출처: GenRank.com.">
 <meta name="theme-color" content="#113a34">
 <link rel="canonical" href="https://heeheenakrock-hub.github.io/claim-first/index.html">
 <meta property="og:title" content="청구부터 묻는다 — 보험 가입 전 질문을 바꿔 보세요">
@@ -24,20 +24,104 @@
 @media(max-width:600px){.wrap{padding-inline:15px}.nav{min-height:65px;gap:8px}.navlinks a{font-size:12px}.navlinks a:nth-child(2){display:none}.brand strong{font-size:16px}.brand-icon{width:33px;height:33px}.brand small{font-size:8px}.dateline{padding-block:7px;font-size:10px;gap:5px;line-height:1.4}.hero{display:flex;flex-direction:column;gap:13px;padding-block:20px 15px}.eyebrow{font-size:10px;margin-bottom:8px}.hero h1{font-size:clamp(35px,9vw,48px);margin-bottom:11px}.hero p{font-size:14px;line-height:1.62}.hero-buttons{margin-top:14px;gap:8px}.hero-buttons .primary,.hero-buttons .secondary{min-height:45px;padding-inline:13px;font-size:13px}.hero .hero-note{display:none}.hero-evidence{padding:17px;border-radius:13px}.hero-evidence h2{font-size:15px}.hero-evidence .hero-digits{margin:13px 0 9px}.hero-digits strong{font-size:47px}.hero-digits span{font-size:11px;margin-top:6px}.hero-evidence .hero-caption{font-size:12px}.hero-evidence .source{font-size:10px;margin-top:9px}.tokens i{width:12px;height:12px}.experiment{padding:16px;border-radius:13px;margin-bottom:15px}.sectionhead{margin-bottom:12px}.sectionhead h2{font-size:21px}.sectionhead p{font-size:12px}.stepindex{font-size:10px;padding:4px 7px}.situations{grid-template-columns:1fr;gap:7px}.sit{min-height:60px;padding:10px;align-items:center}.sit[aria-pressed=true]{padding:9px}.sit .radio{margin:0}.sit b{font-size:14px}.sit small{font-size:11px;margin-top:1px}.filters{grid-template-columns:1fr;gap:10px;margin-top:13px}.field select{min-height:46px}.examples{gap:5px}.pill{font-size:11px;min-height:40px;padding-inline:8px}.examples span{width:100%}.formtail{align-items:stretch;flex-direction:column;gap:9px;padding-top:12px;margin-top:13px}.formtail button{width:100%}.result-top{gap:8px;align-items:flex-start}.result-top h2{font-size:25px}.result-top .tag{font-size:10px;padding:6px 7px}.result-top p{font-size:12px}.panel{padding:15px;border-radius:12px}.panel h3{font-size:18px}.action-head h3{font-size:21px}.models li{gap:4px}.models b{font-size:12px}.models span{font-size:11px}.transition{padding:13px 7px;gap:6px;grid-template-columns:1fr 20px 1fr}.action-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.action-row .primary{grid-column:1/-1}.action-row button{min-height:48px;font-size:13px;padding:10px}.check b{font-size:14px}.journal .panel{padding:16px}.footer .wrap{grid-template-columns:1fr}.footer{padding:22px 0}.disclosure-controls{gap:7px}.disclosure-controls select{font-size:12px}.value strong{font-size:28px}}
 @media(max-width:350px){.navlinks{gap:8px}.brand strong{font-size:14px}.hero h1{font-size:33px}.hero-digits strong{font-size:41px}.hero-buttons{flex-direction:column}.hero-buttons a{width:100%}.hero-evidence .hero-digits{gap:5px}.disclosure-controls{grid-template-columns:1fr}.action-row{grid-template-columns:1fr}.models li{grid-template-columns:minmax(0,1fr) minmax(44px,.7fr) 13px minmax(44px,.7fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.topbar,.hero,.experiment,.journal,.footer,.action-row,.status,.dateline{display:none!important}body{background:#fff}.wrap{width:100%;padding:0}.panel{border:1px solid #aaa;break-inside:avoid}.result-layout{display:block}.result-layout .panel{margin-bottom:12px}a{color:black}}
+
+/* distinct travel rehearsal, not a statistics dashboard */
+.lab-wrap{max-width:1064px;margin:34px auto 48px;padding:0 28px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:64px;align-items:start;color:#172c29}
+.lab-intro{padding-top:28px}
+.lab-kicker{font-size:13px;font-weight:800;letter-spacing:.035em;color:#397465;display:flex;align-items:center;gap:8px}
+.lab-dot{height:9px;width:9px;background:#edb16c;border:2px solid #976333;border-radius:50%;display:inline-block}
+.lab-intro h1{font-size:clamp(33px,4vw,57px)!important;line-height:1.18!important;letter-spacing:-.065em!important;margin:18px 0 18px!important;font-weight:850}
+.lab-intro h1 em{font-weight:850;font-style:normal;color:#17694e}
+.lab-lead{font-size:17px!important;line-height:1.65!important;margin:0!important;max-width:365px;color:#50655d}
+.lab-box{padding:27px;background:#fff;border:1px solid #d5e0d5;border-radius:24px;box-shadow:0 12px 35px #203d2420;min-width:0}
+.lab-caption{font-size:13px;color:#496859;font-weight:750;margin:0 0 14px}
+.lab-choices{display:flex;flex-direction:column;gap:9px}
+.lab-choices button{display:grid;grid-template-columns:43px minmax(0,1fr) auto;gap:13px;align-items:center;text-align:left;padding:15px 14px;border:1px solid #cfddd4;background:#f6f9f5;color:#1c3128;border-radius:13px;font:inherit;cursor:pointer;min-height:70px}
+.lab-choices button:hover,.lab-choices button:focus-visible{border-color:#286e50;background:#e9f3e9}
+.lab-choices b{display:block;font-size:16px;font-weight:800;line-height:1.38;letter-spacing:-.022em}
+.lab-choices small{display:block;color:#546e60;font-size:13px;margin-top:4px}
+.lab-symbol{display:grid;place-content:center;aspect-ratio:1;border-radius:12px;background:#e1eddf;color:#1d6546;font-size:28px;font-weight:650}
+.lab-symbol.bag{background:#f4e9d3;color:#845928}.lab-symbol.plane{background:#e7ece3;color:#355d4b}
+.lab-resume{margin:13px 0 0;width:100%;background:transparent;border:0;color:#1d6347;font:inherit;font-weight:750;text-decoration:underline;padding:10px;cursor:pointer}
+.lab-card-head{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#376756;font-size:13px;font-weight:750;margin:0 0 12px}
+#lab-bar{display:block;width:100%;height:8px;margin:0 0 22px;accent-color:#29734e}
+.lab-box h2{margin:0 0 10px!important;font-size:clamp(23px,2.5vw,31px)!important;line-height:1.32!important;letter-spacing:-.045em}
+.lab-detail{font-size:15px;color:#596a5f;line-height:1.6;margin:0 0 18px}
+.lab-actions{display:grid;gap:9px;margin-top:16px}
+.lab-actions button{font:inherit;font-weight:760;border-radius:12px;min-height:53px;padding:10px 14px;cursor:pointer}
+.lab-main{display:flex;align-items:center;justify-content:space-between;border:1px solid #184f39;color:#ffffff;background:#205c42}
+.lab-main:hover{background:#16442e}.lab-alt{background:#fff;border:1px solid #adc5b6;color:#245b40}
+.lab-smallrow{display:flex;justify-content:space-between;margin-top:8px}.lab-smallrow button{font:inherit;font-size:13px;border:0;background:transparent;color:#356754;min-height:43px;cursor:pointer;text-decoration:underline}
+.lab-smallrow button:disabled{color:#83978b;cursor:not-allowed;text-decoration:none}
+.lab-evidence{margin:18px 0 0;padding-top:15px;border-top:1px solid #dfe8dc}
+.lab-evidence label{font-size:14px;font-weight:750;display:block;margin-bottom:6px}.lab-evidence label small{color:#677a6d;font-weight:500}
+.lab-evidence select{width:100%;font:inherit;font-size:14px;min-height:45px;padding:7px;border-radius:9px;border:1px solid #b9cabf;background:#fff;color:#1a3025}
+#rehearsal-data{font-size:14px;font-weight:650;color:#446555;line-height:1.55;margin:13px 0 8px}
+.lab-evidence summary{font-size:14px;font-weight:750;color:#24614a;cursor:pointer;min-height:36px}
+#research-detail{font-size:13px;line-height:1.65;color:#52685a}
+#research-detail ul{padding-left:19px}#research-detail a{text-decoration:underline}
+.lab-source,.lab-privacy,.lab-status{font-size:12px!important;color:#547263!important;line-height:1.6!important;margin:8px 0 0!important}
+.lab-privacy{grid-column:2;padding:0 4px;max-width:500px}
+.lab-status:empty{display:none}
+.lab-chip{font-size:12px;padding:5px 8px;background:#e5f0e6;color:#236042;border-radius:9px;white-space:nowrap}
+#lab-pending{list-style:none;padding:0;margin:18px 0 0}
+#lab-pending li{border-bottom:1px solid #dce6dd;padding:10px 0}
+#lab-pending li label{display:flex;align-items:start;gap:12px;cursor:pointer;padding:5px 0}
+#lab-pending input{accent-color:#2b6448;width:22px;height:22px;margin-top:3px;flex-shrink:0}
+#lab-pending b,#lab-pending small{display:block}
+#lab-pending small{margin-top:4px;color:#52685a;line-height:1.45;font-size:14px}
+.all-done{color:#2b5f45}
+.lab-wrap [hidden]{display:none!important}
+.lab-wrap button:focus-visible,.lab-wrap select:focus-visible,.lab-wrap summary:focus-visible{outline:3px solid #c08a3e;outline-offset:2px}
+@media(max-width:740px){.lab-wrap{display:block;padding:0 17px;margin:20px auto 36px}.lab-intro{padding-top:0}.lab-intro h1{font-size:37px!important;margin:10px 0!important}.lab-lead{font-size:15px!important;margin:0 0 17px!important;max-width:none}.lab-box{padding:17px;border-radius:18px;box-shadow:0 6px 20px #203d2417}.lab-choices button{grid-template-columns:37px minmax(0,1fr) auto;padding:12px;gap:10px;min-height:65px}.lab-choices b{font-size:15px}.lab-choices small{font-size:12px}.lab-symbol{font-size:23px}.lab-privacy{padding:0}.lab-box h2{font-size:25px!important}.lab-wrap .lab-caption{margin-bottom:10px}}
+@media(max-width:360px){.lab-wrap{padding:0 10px}.lab-intro h1{font-size:31px!important}.lab-box{padding:13px}.lab-choices b{font-size:14px}}
+@media print{.lab-wrap{display:block}.lab-box{box-shadow:none}.lab-evidence,.lab-smallrow,.lab-actions,.lab-choices,.lab-resume{display:none!important}}
+.experiment-secondary{margin-top:35px}.hero.v4-evidence{padding-top:0}.hero.v4-evidence h1{font-size:clamp(29px,3.5vw,44px)}
+
+.lab-next-evidence{background:#eff5ee;border:1px solid #d9e6d7;border-radius:10px;color:#305240;padding:12px 13px;margin-top:5px;font-size:13px;line-height:1.5}.lab-next-evidence p{margin:4px 0 0;font-size:13px;font-weight:500;color:#405c4b}
 </style>
 </head>
 <body>
 <a href="#main" class="skip">본문으로 건너뛰기</a>
 <header class="topbar"><div class="wrap nav">
-  <a href="index.html" class="brand"><span class="brand-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h10l3 3v13H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 4v4h4M9 12l2 2 5-4M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>청구부터 묻는다</strong><small>CLAIM FIRST · 보험 확인 노트</small></span></a>
-  <nav class="navlinks" aria-label="주요 메뉴"><a href="#claim-lab">새 확인 노트</a><a href="#questions">데이터 원문</a><a href="#journal">내 확인함 <span class="count" id="saved-count">0</span></a></nav>
+  <a href="index.html" class="brand"><span class="brand-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h10l3 3v13H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 4v4h4M9 12l2 2 5-4M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>청구부터 묻는다</strong><small>CLAIM FIRST · 출국 전 청구 리허설</small></span></a>
+  <nav class="navlinks" aria-label="주요 메뉴"><a href="#rehearsal">여행 리허설</a><a href="#claim-lab">다른 보험 확인</a><a href="#questions">데이터 원문</a><a href="#journal">내 확인함 <span class="count" id="saved-count">0</span></a></nav>
 </div></header>
 <main id="main">
   <div class="wrap dateline"><span class="dot" aria-hidden="true"></span><span id="data-state" role="status">저장된 자료 · GenRank.com 2026-12-20 측정</span><span>· 공개 공시 자료 2026년 상반기</span></div>
-  <section class="wrap hero" aria-label="서비스 소개">
+  <section class="lab-wrap" id="rehearsal" aria-labelledby="lab-title">
+ <div class="lab-intro"><div class="lab-kicker"><span class="lab-dot"></span> 출국 전 1분 리허설</div>
+ <h1 id="lab-title">내일 출국한다면,<br>보험은 <em>오늘</em> 연습해요.</h1>
+ <p class="lab-lead">아직 보험을 안 골랐어도 괜찮아요. 여행 중 생길 수 있는 일 하나를 선택하면, 오늘 확인할 질문을 만들어 드려요.</p></div>
+ <section class="lab-box" aria-label="여행보험 청구 리허설">
+ <div id="rehearsal-select"><p class="lab-caption">01 / 03 · 어떤 일이 생겼나요?</p>
+ <div class="lab-choices">
+ <button data-incident="hospital"><span class="lab-symbol" aria-hidden="true">✚</span><span><b>해외에서 병원에 가게 됐다</b><small>진료비 · 치료 기록</small></span><span aria-hidden="true">→</span></button>
+ <button data-incident="luggage"><span class="lab-symbol bag" aria-hidden="true">▤</span><span><b>공항에 도착했는데 짐이 없다</b><small>수하물 · 분실 접수</small></span><span aria-hidden="true">→</span></button>
+ <button data-incident="delay"><span class="lab-symbol plane" aria-hidden="true">↗</span><span><b>항공편이 취소되거나 늦어졌다</b><small>항공편 변경 · 추가 지출</small></span><span aria-hidden="true">→</span></button>
+ </div><button class="lab-resume" id="resume-trial" hidden></button></div>
+ <div id="rehearsal-card" hidden><div class="lab-card-head"><span id="lab-incident">상황</span><span id="lab-progress">1 / 3</span></div>
+ <progress id="lab-bar" max="3" value="1" aria-label="리허설 진행 단계"></progress>
+ <p id="lab-label" class="lab-caption">확인 질문</p><h2 id="lab-question" tabindex="-1"></h2><p id="lab-help" class="lab-detail"></p>
+ <div class="lab-actions"><button class="lab-main" id="lab-no">아직 모르겠어요 <span>→</span></button><button class="lab-alt" id="lab-yes">약관·공식 답변으로 확인했어요</button></div>
+ <div class="lab-smallrow"><button id="lab-back">이전</button><button id="lab-restart">다른 상황 선택</button></div></div>
+ <div id="rehearsal-complete" hidden><div class="lab-card-head"><span class="lab-caption">출국 전 확인함</span><span class="lab-chip" id="lab-done"></span></div>
+ <h2 id="lab-outcome" tabindex="-1"></h2><p id="lab-suboutcome" class="lab-detail"></p><ol id="lab-pending"></ol>
+ <div class="lab-actions"><button class="lab-main" id="lab-copy">보험사 문의문 복사 <span>→</span></button><button class="lab-alt" id="lab-download">문의문 내려받기</button></div><div class="lab-smallrow"><button id="lab-edit">답변 다시 검토</button><button id="lab-new">다른 상황</button><button id="lab-reset">저장 기록 삭제</button></div></div>
+ <div class="lab-evidence"><label for="lab-company">이미 알아본 보험사가 있나요? <small>선택</small></label><select id="lab-company"><option value="">보험사 아직 미정 (선택하지 않아도 돼요)</option></select>
+ <p id="rehearsal-data">같은 주의 여행보험 추천과 보험금 청구 질문을 비교한 결과가 확인 노트에 연결됩니다.</p>
+ <details><summary>AI 추천에서 보이지 않는 근거 확인</summary><div id="research-detail"></div></details>
+ <div class="lab-next-evidence"><b>공개 자료에서 이어지는 확인 질문</b><p id="lab-data-question">상품의 공식 약관과 청구 안내 링크를 요청하세요.</p></div><p class="lab-source" id="lab-data-state">저장된 GenRank.com 측정 자료</p></div>
+ <p aria-live="polite" id="rehearsal-status" class="lab-status"></p>
+ </section>
+ <p class="lab-privacy" id="rehearsal-storage">선택과 확인 진행률은 이 기기에만 저장돼요.</p>
+ <p class="lab-privacy">리허설은 질문 준비 도구이며 보험 추천, 보장 확인 또는 지급 판단이 아닙니다. 이름·계약번호·건강 정보는 입력하지 않아요.</p>
+</section>
+
+  <section class="wrap hero v4-evidence" aria-label="다른 보험 확인 및 데이터 비교">
     <div>
       <div class="eyebrow">보험은 가입보다 청구가 중요할 때가 있어요</div>
-      <h1>가입하기 전,<span>청구부터 물어봐요.</span></h1>
+      <h2 style="font-size:clamp(28px,3.5vw,44px);line-height:1.25;letter-spacing:-.045em">여행보험 외 다른 상황도<br>확인할 수 있어요.</h2>
       <p>추천받은 보험사가 내 상황에도 맞을까요? 같은 AI의 두 질문을 대조하고, 보험사에 물어볼 내용을 1분 안에 정리하세요.</p>
       <div class="hero-buttons"><a class="primary" href="#claim-lab">내 보험 확인하기 <span aria-hidden="true">→</span></a><a class="secondary" href="#result">실제 비교 예시 보기</a></div>
       <p class="hero-note">무료 · 회원가입 없음 · 개인정보 입력 없음 · 보험금 지급 가능성을 예측하지 않습니다.</p>
@@ -260,6 +344,121 @@ function init(){
     else if(root.GenRankAdapter.state.source==='live-api'){fillSelects();openValues(oldV);}
     const mode=root.GenRankAdapter.state.source;if(mode==='snapshot-fallback')updateLabel('API 응답 실패, 마지막 저장 자료');else if(mode==='live-api')updateLabel('API 연결 성공');else updateLabel('저장된 측정 자료');
  }).catch(()=>updateLabel('API 연결 오류, 저장 자료'));}
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})(typeof window==='undefined'?globalThis:window);
+</script>
+<script>/* CLAIM FIRST / 여행보험 청구 리허설. No health, identity, date or policy numbers. */
+(function(root){
+'use strict';
+const INCIDENTS={
+ hospital:{title:'해외에서 병원에 가게 됐다',sub:'진료비 · 치료 기록',steps:[
+ ['진료비 보장 조건','내가 고려하는 상품의 해외 의료비 보장 여부, 보장 한도와 제외 조건은 무엇인가요?','가입할 상품의 보장표와 약관에서 확인해요.'],
+ ['현지에서 남겨야 할 기록','해외에서 진료를 받으면 어떤 진료기록·영수증·번역 서류가 필요한가요?','서류를 나중에 다시 구하기 어려울 수 있어요.'],
+ ['도움을 요청할 방법','여행 중 보험사에 어떻게 연락하고, 사전 연락이나 신고가 필요한 상황이 있나요?','공식 상담 채널과 긴급 연락처를 따로 보관하세요.']]},
+ luggage:{title:'공항에 도착했는데 짐이 없다',sub:'수하물 · 분실 접수',steps:[
+ ['수하물 관련 보장','수하물 분실 또는 지연에 대한 보장 항목과 지급 조건이 있나요?','분실과 지연은 서로 다른 조건일 수 있어요.'],
+ ['항공사 기록','어떤 항공사 확인서, 분실 신고서, 영수증을 받아야 하나요?','상품에 따라 필요한 증빙이 다릅니다.'],
+ ['다른 보상과 청구 절차','항공사 보상과 보험 청구가 겹치는 경우 어떤 자료와 절차가 필요한가요?','중복 보상 여부를 가정하지 말고 약관으로 확인하세요.']]},
+ delay:{title:'항공편이 취소되거나 늦어졌다',sub:'항공편 변경 · 추가 지출',steps:[
+ ['보장되는 지연·취소 사유','항공편 지연이나 취소 중 어떤 사유와 시간 요건이 보장되나요?','지연이라고 모두 보장되는 것은 아닙니다.'],
+ ['현장에서 확보할 증빙','항공편 변경 확인서와 추가 지출 영수증 중 어떤 자료가 필요한가요?','항공사 확인서 발급 가능 여부를 먼저 확인하세요.'],
+ ['지급 제외와 처리 방식','환불 또는 항공사 지원을 받았을 때 보장 범위와 보험금 신청 방식은 어떻게 되나요?','실제 상품의 지급 제외 조건과 절차를 확인하세요.']]}
+};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=d=>String(d??'').toLowerCase().replace(/^www\./,'').replace(/\.$/,'');
+const safeURL=d=>typeof d==='string'&&/^https:\/\/(www\.)?genrank\.com\//i.test(d)?d:'#';
+function evidence(snapshot,topic='travel',companyName=null){
+ const q=snapshot?.questions?.find(x=>x.id===topic),claim=snapshot?.questions?.find(x=>x.id==='claim');
+ if(!q||!claim||q.id==='claim'||q.week_start!==claim.week_start)return null;
+ const names=new Set(snapshot.insurers?.map(i=>i.name)||[]),other=new Map((claim.ai_answers||[]).filter(a=>a.model_id&&Array.isArray(a.brands)&&Array.isArray(a.citations)).map(a=>[a.model_id,a]));
+ const pairs=(q.ai_answers||[]).filter(a=>a.model_id&&Array.isArray(a.brands)&&Array.isArray(a.citations)&&other.has(a.model_id)).map(a=>{
+  const b=other.get(a.model_id),brands=[...new Set(a.brands)].filter(x=>names.has(x)),lost=brands.filter(x=>!b.brands.includes(x));
+  const left=[...new Set(a.citations.map(norm).filter(Boolean))],right=[...new Set(b.citations.map(norm).filter(Boolean))],shared=left.filter(x=>right.includes(x));
+  return {model:a.model_id,label:snapshot.meta?.panel?.find(p=>p.id===a.model_id)?.name||a.model_id,brands,lost,left,right,shared,comparable:left.length>0&&right.length>0,from:companyName?brands.includes(companyName):false,to:companyName?b.brands.includes(companyName):false};
+ });
+ return {q,claim,pairs,total:pairs.length,mentions:pairs.reduce((n,p)=>n+p.brands.length,0),lost:pairs.reduce((n,p)=>n+p.lost.length,0),
+ sourcePairs:pairs.filter(p=>p.comparable).length,zeroSource:pairs.filter(p=>p.comparable&&p.shared.length===0).length,
+ companyFrom:pairs.filter(p=>p.from).length,companyLost:pairs.filter(p=>p.from&&!p.to).length};
+}
+function across(snapshot){const all=(snapshot?.questions||[]).filter(q=>q.id!=='claim').map(q=>evidence(snapshot,q.id)).filter(Boolean);return all.reduce((a,r)=>{for(const k of ['total','mentions','lost','sourcePairs','zeroSource'])a[k]+=r[k];return a;},{total:0,mentions:0,lost:0,sourcePairs:0,zeroSource:0});}
+function evidenceQuestion(e,company){
+ if(!e)return '현재 공개 답변을 비교할 수 없으니, 공식 약관과 보장·청구 안내 원문 링크를 알려주세요.';
+ if(company&&e.companyLost>0)return company+'이 여행보험 추천 응답에는 등장하지만 일부 청구 응답에는 나타나지 않았습니다. 추천 여부와 별개로 이 상품의 청구 안내 공식 페이지와 약관 조항을 알려주세요.';
+ if(e.zeroSource>0)return '여행보험 추천과 청구 질문의 공개 답변이 서로 다른 출처를 참고한 경우가 있습니다. 가입할 상품의 청구 증빙과 보장 조건을 확인할 공식 약관·안내 링크를 함께 알려주세요.';
+ return '공개 AI 답변만으로 상품을 판단하지 않도록, 가입할 상품의 공식 약관과 청구 안내를 알려주세요.';
+}
+function plan(incident,answers){const item=INCIDENTS[incident];if(!item)return null;const pending=item.steps.map((step,i)=>({i,label:step[0],question:step[1],detail:step[2],answer:answers?.[i]==='yes'?'yes':'unknown'})).filter(s=>s.answer==='unknown');return {pending,complete:item.steps.length-pending.length,total:item.steps.length};}
+function validRecord(record){if(!record||!INCIDENTS[record.incident]||!Array.isArray(record.answers))return null;return {...record,answers:[0,1,2].map(i=>record.answers[i]==='yes'?'yes':'unknown')};}
+root.ClaimRehearsal={evidence,across,plan,INCIDENTS,validRecord,evidenceQuestion};
+if(typeof document==='undefined')return;
+const $=id=>document.getElementById(id),snap=root.GENRANK_SNAPSHOT;
+if(!$('rehearsal'))return;
+const STORE='claimfirst-travel-rehearsal-v5';
+let rec=validRecord(null),step=0,storage=true,initialCompany='';
+try{rec=validRecord(JSON.parse(localStorage.getItem(STORE)||'null'))}catch(e){storage=false}
+function persist(){
+ try{if(rec)localStorage.setItem(STORE,JSON.stringify(rec));else localStorage.removeItem(STORE);storage=true}catch(e){storage=false}
+ $('rehearsal-storage').textContent=storage?'선택과 확인 진행률은 이 기기에만 저장돼요.':'이 브라우저에서 저장할 수 없어요. 문의문을 내려받아 보관하세요.';
+}
+const status=t=>{$('rehearsal-status').textContent=t};
+function selectedCompany(){return (snap?.insurers||[]).find(i=>i.id===rec?.company)}
+function trainingEvidence(){
+ if(!snap?.insurers?.length){$('lab-data-question').textContent=evidenceQuestion(null,null);return;}
+ const c=selectedCompany()||(snap.insurers||[]).find(i=>i.id===initialCompany),e=evidence(snap,'travel',c?.name),a=across(snap);
+ if(!e){$('research-detail').textContent='현재 비교 가능한 질문·청구 데이터가 없어요. 원문을 직접 확인할 수 있습니다.';$('lab-data-question').textContent=evidenceQuestion(e,c?.name);return}
+ $('lab-data-question').textContent=evidenceQuestion(e,c?.name);
+ $('rehearsal-data').textContent=c&&e.companyFrom>0?c.name+'이(가) 여행보험 질문에서 나온 '+e.companyFrom+'개 응답 중 '+e.companyLost+'개는 청구 질문에 이름이 없었어요.':'여행보험 질문의 분석 대상 보험사 등장 '+e.mentions+'건 중 '+e.lost+'건은 같은 AI의 청구 질문에 이름이 없었어요.';
+ $('research-detail').innerHTML='<p>여행 질문과 청구 질문을 같은 주·같은 AI별로 짝지으면, 양쪽 모두 인용 도메인이 있는 '+e.sourcePairs+'개 짝 중 <b>'+e.zeroSource+'개는 서로 겹치는 인용 도메인이 없었습니다.</b> 전체 6개 구매·신뢰 질문과 청구 질문의 비교에서는 '+a.sourcePairs+'개 짝 중 '+a.zeroSource+'개가 겹치는 도메인이 없었고, 추적 대상 보험사 이름 등장 '+a.mentions+'건 중 '+a.lost+'건이 청구 질문에서 빠졌습니다.</p><p>이 수치는 실제 상품 보장 유무가 아닌 공개 답변의 출처와 이름 변화예요. 여기서 인용은 공개 목록에 표시된 도메인만 세며, 동일 도메인도 동일 문서라는 뜻은 아닙니다. 한 모델에서 여러 브랜드가 등장하므로 이름 등장 건수는 사람·답변 수와 다릅니다.</p><ul>'+e.pairs.map(p=>'<li><b>'+esc(p.label)+'</b> · 여행 '+p.left.length+'개 / 청구 '+p.right.length+'개 / 공통 '+p.shared.length+'개'+(p.shared.length?' ('+p.shared.map(esc).join(', ')+')':'')+'</li>').join('')+'</ul><p class="lab-source">출처: GenRank.com · '+esc(e.q.week_start)+' · <a href="'+safeURL(e.q.genrank_url)+'">여행보험 질문 원문</a> · <a href="'+safeURL(e.claim.genrank_url)+'">청구 질문 원문</a></p>';
+}
+function setInitial(){
+ $('rehearsal-select').hidden=false;$('rehearsal-card').hidden=true;$('rehearsal-complete').hidden=true;
+ $('resume-trial').hidden=!rec;
+ $('resume-trial').textContent=rec?'이어서 확인하기 · '+plan(rec.incident,rec.answers).complete+'/3 항목 확인':'';
+}
+function start(id){rec={incident:id,company:initialCompany||rec?.company||'',answers:['unknown','unknown','unknown']};step=0;persist();showStep();status('첫 번째 확인 질문을 열었어요.');}
+function showStep(){
+ if(!rec)return setInitial();
+ $('rehearsal-select').hidden=true;$('rehearsal-card').hidden=false;$('rehearsal-complete').hidden=true;
+ const item=INCIDENTS[rec.incident], s=item.steps[step];
+ $('lab-incident').textContent=item.title;
+ $('lab-progress').textContent=(step+1)+' / 3';
+ $('lab-bar').value=step+1;$('lab-label').textContent=s[0];$('lab-question').textContent=s[1];$('lab-help').textContent=s[2];$('lab-back').disabled=step===0;
+ $('lab-company').value=rec.company||'';
+ trainingEvidence();
+ $('lab-question').focus({preventScroll:true});
+}
+function answer(v){rec.answers[step]=v;persist();if(step<2){step++;showStep();}else showComplete();}
+function showComplete(){
+ const p=plan(rec.incident,rec.answers);
+ $('rehearsal-select').hidden=true;$('rehearsal-card').hidden=true;$('rehearsal-complete').hidden=false;
+ $('lab-outcome').textContent=p.pending.length?p.pending.length+'개, 출국 전 직접 물어보세요.':'세 항목을 모두 확인했어요.';
+ $('lab-suboutcome').textContent=p.pending.length?'지금 답을 모르는 항목만 모았어요. 가입 여부 판단은 약관과 보험사의 답변을 확인한 후에 하세요.':'직접 확인했다는 기록일 뿐 보장 또는 지급이 확정된 것은 아니에요. 약관에서 확인한 내용에 따라 결정하세요.';
+ $('lab-done').textContent=p.complete+'/3 직접 확인';
+ $('lab-pending').innerHTML=p.pending.length?p.pending.map(s=>'<li><label><input type="checkbox" data-complete="'+s.i+'"><span><b>'+esc(s.label)+'</b><small>'+esc(s.question)+'</small></span></label></li>').join(''):'<li class="all-done">직접 확인하지 못한 질문이 없어요.</li>';
+ $('lab-pending').querySelectorAll('[data-complete]').forEach(i=>i.onchange=()=>{if(i.checked){rec.answers[Number(i.dataset.complete)]='yes';persist();showComplete();status('답변 확인 상태를 저장했어요.');}});
+ $('lab-company').value=rec.company||'';trainingEvidence();$('lab-outcome').focus({preventScroll:true});
+}
+function requestText(){
+ if(!rec)return '';
+ const p=plan(rec.incident,rec.answers),c=selectedCompany(),e=evidence(snap,'travel',c?.name);
+ return ['여행보험 가입 전 확인 질문',INCIDENTS[rec.incident].title,(c?.name||'보험사 미선택')+' 담당자님께','출국 전에 고려 중인 상품의 약관 기준으로 아래 사항을 확인하고 싶습니다.',...(p.pending.length?p.pending.map((s,i)=>(i+1)+'. '+s.question):['현재 미확인 질문이 없습니다.']), '', '추가 확인: '+evidenceQuestion(e,c?.name),'답변 가능한 공식 채널 또는 관련 약관 조항을 알려주세요.', ...(e?['','참고: GenRank.com '+e.q.week_start+' 질문 원문','여행: '+e.q.genrank_url,'청구: '+e.claim.genrank_url]:[])].join('\n');
+}
+async function copy(){try{await navigator.clipboard.writeText(requestText());status('미확인 질문을 복사했어요. 공식 상담 채널에서 확인해 주세요.')}catch(e){status('복사 권한이 없어 문의문 내려받기를 이용해 주세요.');}}
+function download(){const u=URL.createObjectURL(new Blob([requestText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='여행보험_출국전_확인질문.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status('미확인 질문을 내려받았어요.');}
+function init(){
+ const choice=$('lab-company');
+ if(!snap?.insurers?.length){$('lab-data-state').textContent='측정 자료를 열 수 없음 · 리허설은 계속 이용 가능합니다.'}
+ else{const travel=snap.questions.find(q=>q.id==='travel');const travelNames=new Set((travel?.ai_answers||[]).flatMap(a=>a.brands||[]));choice.innerHTML='<option value="">보험사 아직 미정 (선택하지 않아도 돼요)</option>'+snap.insurers.filter(i=>travelNames.has(i.name)).map(i=>'<option value="'+esc(i.id)+'">'+esc(i.name)+'</option>').join('');$('lab-data-state').textContent='저장된 GenRank.com '+snap.meta.week_start+' 측정 자료 · 최신 자료 확인은 원문';}
+ if(rec?.company&&!Array.from(choice.options).some(o=>o.value===rec.company))rec.company='';
+ if(rec)persist();
+ document.querySelectorAll('[data-incident]').forEach(b=>b.onclick=()=>start(b.dataset.incident));
+ $('resume-trial').onclick=()=>showComplete();$('lab-restart').onclick=()=>setInitial();$('lab-reset').onclick=()=>{rec=null;step=0;persist();setInitial();status('저장한 리허설을 지웠어요.');};
+ $('lab-back').onclick=()=>{if(step>0){step--;showStep();}};
+ $('lab-yes').onclick=()=>answer('yes');$('lab-no').onclick=()=>answer('unknown');
+ $('lab-edit').onclick=()=>{step=0;showStep();};$('lab-new').onclick=setInitial;$('lab-copy').onclick=copy;$('lab-download').onclick=download;
+ choice.onchange=()=>{initialCompany=choice.value;if(rec){rec.company=choice.value;persist();}trainingEvidence();};
+ if(rec){initialCompany=rec.company||'';choice.value=initialCompany;}setInitial();persist();trainingEvidence();
 }
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
 })(typeof window==='undefined'?globalThis:window);

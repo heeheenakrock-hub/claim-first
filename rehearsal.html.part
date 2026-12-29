@@ -1,0 +1,28 @@
+<section class="lab-wrap" id="rehearsal" aria-labelledby="lab-title">
+ <div class="lab-intro"><div class="lab-kicker"><span class="lab-dot"></span> 출국 전 1분 리허설</div>
+ <h1 id="lab-title">내일 출국한다면,<br>보험은 <em>오늘</em> 연습해요.</h1>
+ <p class="lab-lead">아직 보험을 안 골랐어도 괜찮아요. 여행 중 생길 수 있는 일 하나를 선택하면, 오늘 확인할 질문을 만들어 드려요.</p></div>
+ <section class="lab-box" aria-label="여행보험 청구 리허설">
+ <div id="rehearsal-select"><p class="lab-caption">01 / 03 · 어떤 일이 생겼나요?</p>
+ <div class="lab-choices">
+ <button data-incident="hospital"><span class="lab-symbol" aria-hidden="true">✚</span><span><b>해외에서 병원에 가게 됐다</b><small>진료비 · 치료 기록</small></span><span aria-hidden="true">→</span></button>
+ <button data-incident="luggage"><span class="lab-symbol bag" aria-hidden="true">▤</span><span><b>공항에 도착했는데 짐이 없다</b><small>수하물 · 분실 접수</small></span><span aria-hidden="true">→</span></button>
+ <button data-incident="delay"><span class="lab-symbol plane" aria-hidden="true">↗</span><span><b>항공편이 취소되거나 늦어졌다</b><small>항공편 변경 · 추가 지출</small></span><span aria-hidden="true">→</span></button>
+ </div><button class="lab-resume" id="resume-trial" hidden></button></div>
+ <div id="rehearsal-card" hidden><div class="lab-card-head"><span id="lab-incident">상황</span><span id="lab-progress">1 / 3</span></div>
+ <progress id="lab-bar" max="3" value="1" aria-label="리허설 진행 단계"></progress>
+ <p id="lab-label" class="lab-caption">확인 질문</p><h2 id="lab-question" tabindex="-1"></h2><p id="lab-help" class="lab-detail"></p>
+ <div class="lab-actions"><button class="lab-main" id="lab-no">아직 모르겠어요 <span>→</span></button><button class="lab-alt" id="lab-yes">약관·공식 답변으로 확인했어요</button></div>
+ <div class="lab-smallrow"><button id="lab-back">이전</button><button id="lab-restart">다른 상황 선택</button></div></div>
+ <div id="rehearsal-complete" hidden><div class="lab-card-head"><span class="lab-caption">출국 전 확인함</span><span class="lab-chip" id="lab-done"></span></div>
+ <h2 id="lab-outcome" tabindex="-1"></h2><p id="lab-suboutcome" class="lab-detail"></p><ol id="lab-pending"></ol>
+ <div class="lab-actions"><button class="lab-main" id="lab-copy">보험사 문의문 복사 <span>→</span></button><button class="lab-alt" id="lab-download">문의문 내려받기</button></div><div class="lab-smallrow"><button id="lab-edit">답변 다시 검토</button><button id="lab-new">다른 상황</button><button id="lab-reset">저장 기록 삭제</button></div></div>
+ <div class="lab-evidence"><label for="lab-company">이미 알아본 보험사가 있나요? <small>선택</small></label><select id="lab-company"><option value="">보험사 아직 미정 (선택하지 않아도 돼요)</option></select>
+ <p id="rehearsal-data">같은 주의 여행보험 추천과 보험금 청구 질문을 비교한 결과가 확인 노트에 연결됩니다.</p>
+ <details><summary>AI 추천에서 보이지 않는 근거 확인</summary><div id="research-detail"></div></details>
+ <div class="lab-next-evidence"><b>공개 자료에서 이어지는 확인 질문</b><p id="lab-data-question">상품의 공식 약관과 청구 안내 링크를 요청하세요.</p></div><p class="lab-source" id="lab-data-state">저장된 GenRank.com 측정 자료</p></div>
+ <p aria-live="polite" id="rehearsal-status" class="lab-status"></p>
+ </section>
+ <p class="lab-privacy" id="rehearsal-storage">선택과 확인 진행률은 이 기기에만 저장돼요.</p>
+ <p class="lab-privacy">리허설은 질문 준비 도구이며 보험 추천, 보장 확인 또는 지급 판단이 아닙니다. 이름·계약번호·건강 정보는 입력하지 않아요.</p>
+</section>

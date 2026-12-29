@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>청구부터 묻는다 | 가입 추천과 보험금 청구, 같은 답일까?</title>
-<meta name="description" content="같은 AI에게 가입 추천과 청구를 물었을 때 응답이 어떻게 달라지는지 직접 비교하고, 약관·공시·문의 체크리스트를 만드는 서비스. 출처: GenRank.com.">
+<title>내일 출국? 여행보험 청구 리허설 | 청구부터 묻는다</title>
+<meta name="description" content="여행 출국 전 병원비·수하물·항공편 지연 상황을 연습하고, 확인하지 못한 약관 질문을 모아 보험사 문의문을 만드는 무료 도구. 출처: GenRank.com.">
 <meta name="theme-color" content="#113a34">
 <link rel="canonical" href="https://heeheenakrock-hub.github.io/claim-first/index.html">
 <meta property="og:title" content="청구부터 묻는다 — 보험 가입 전 질문을 바꿔 보세요">
@@ -14,20 +14,22 @@
 <meta property="og:image" content="https://heeheenakrock-hub.github.io/claim-first/assets/og/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"청구부터 묻는다 (CLAIM FIRST)","url":"https://heeheenakrock-hub.github.io/claim-first/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-<style>@@CSS@@</style>
+<style>@@CSS@@
+@@REHEARSAL_CSS@@</style>
 </head>
 <body>
 <a href="#main" class="skip">본문으로 건너뛰기</a>
 <header class="topbar"><div class="wrap nav">
-  <a href="index.html" class="brand"><span class="brand-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h10l3 3v13H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 4v4h4M9 12l2 2 5-4M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>청구부터 묻는다</strong><small>CLAIM FIRST · 보험 확인 노트</small></span></a>
-  <nav class="navlinks" aria-label="주요 메뉴"><a href="#claim-lab">새 확인 노트</a><a href="#questions">데이터 원문</a><a href="#journal">내 확인함 <span class="count" id="saved-count">0</span></a></nav>
+  <a href="index.html" class="brand"><span class="brand-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4h10l3 3v13H6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 4v4h4M9 12l2 2 5-4M9 17h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong>청구부터 묻는다</strong><small>CLAIM FIRST · 출국 전 청구 리허설</small></span></a>
+  <nav class="navlinks" aria-label="주요 메뉴"><a href="#rehearsal">여행 리허설</a><a href="#claim-lab">다른 보험 확인</a><a href="#questions">데이터 원문</a><a href="#journal">내 확인함 <span class="count" id="saved-count">0</span></a></nav>
 </div></header>
 <main id="main">
   <div class="wrap dateline"><span class="dot" aria-hidden="true"></span><span id="data-state" role="status">저장된 자료 · GenRank.com @@WEEK@@ 측정</span><span>· 공개 공시 자료 @@BASIS@@</span></div>
-  <section class="wrap hero" aria-label="서비스 소개">
+  @@REHEARSAL_HTML@@
+  <section class="wrap hero v4-evidence" aria-label="다른 보험 확인 및 데이터 비교">
     <div>
       <div class="eyebrow">보험은 가입보다 청구가 중요할 때가 있어요</div>
-      <h1>가입하기 전,<span>청구부터 물어봐요.</span></h1>
+      <h2 style="font-size:clamp(28px,3.5vw,44px);line-height:1.25;letter-spacing:-.045em">여행보험 외 다른 상황도<br>확인할 수 있어요.</h2>
       <p>추천받은 보험사가 내 상황에도 맞을까요? 같은 AI의 두 질문을 대조하고, 보험사에 물어볼 내용을 1분 안에 정리하세요.</p>
       <div class="hero-buttons"><a class="primary" href="#claim-lab">내 보험 확인하기 <span aria-hidden="true">→</span></a><a class="secondary" href="#result">실제 비교 예시 보기</a></div>
       <p class="hero-note">무료 · 회원가입 없음 · 개인정보 입력 없음 · 보험금 지급 가능성을 예측하지 않습니다.</p>
@@ -90,5 +92,6 @@
 <script src="data/knia_disclosure.js"></script>
 <script src="data/genrank_adapter.js"></script>
 <script>@@JS@@</script>
+<script>@@REHEARSAL_JS@@</script>
 </body>
 </html>
