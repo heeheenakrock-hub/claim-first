@@ -1,0 +1,9 @@
+const assert=require('assert'),fs=require('fs');require('./v7.js');const {analyze,connection,makeCard,SCENES,OFFICIAL}=global.ClaimCardV7;
+const src=JSON.parse(fs.readFileSync('data/genrank_snapshot.json'));const a=analyze(src);assert.equal(a.total,6);assert.equal(a.noOverlap,4);assert.equal(a.onlyPlatforms,2);assert.deepEqual(a.overlap,['blog.naver.com','youtube.com']);assert.equal(a.pairs.filter(p=>p.common.length===0).length,4);
+assert.equal(connection(a,'kakao').before,2);assert.equal(connection(a,'kakao').after,0);assert.equal(connection(a,'kakao').carry,0);assert.equal(connection(a,'db').before,2);assert.equal(connection(a,'db').after,0);assert(connection(a,'').message.includes('4/6'));
+let count=0;for(const k of Object.keys(SCENES))for(const c of ['',...Object.keys(OFFICIAL),'other'])for(let i=0;i<8;i++){let checks=[0,1,2].map(n=>Boolean(i&(1<<n)));let result=makeCard(k,c,checks,a);assert(result.includes(SCENES[k].name));assert(result.includes('출처: GenRank.com'));assert(result.includes(src.meta.week_start));assert.equal((result.match(/\[확인\]/g)||[]).length,checks.filter(Boolean).length);assert.equal((result.match(/\[미확인\]/g)||[]).length,3-checks.filter(Boolean).length);assert.equal((result.match(/^\- /gm)||[]).length,3-checks.filter(Boolean).length);if(OFFICIAL[c])assert(result.includes(OFFICIAL[c].url));count++}
+assert.equal(analyze({}),null);assert.equal(analyze(null),null);
+const wrong=structuredClone(src);wrong.questions.find(q=>q.id==='claim').week_start='2026-01-01';assert.equal(analyze(wrong),null);
+const empty=structuredClone(src);empty.questions.find(q=>q.id==='claim').ai_answers=[];assert.equal(analyze(empty),null);
+const partial=structuredClone(src);partial.questions.find(q=>q.id==='claim').ai_answers[0].citations=[];assert.equal(analyze(partial).total,5);
+console.log('PASS',count,'personalized card combinations; six same-week matched models, citation intersection, evidence branches and stale/empty checks');
