@@ -1,0 +1,12 @@
+<section class="pass-wrap wrap" id="passport" aria-labelledby="pass-title">
+ <div class="pass-shell">
+  <div class="pass-top"><div class="pass-tag">CLAIM CHECK <span>01 / BEFORE YOU FLY</span></div><span class="pass-stamp">GENRANK<br>× 공식 안내</span></div>
+  <div class="pass-main"><div class="pass-copy"><p class="pass-overline">추천에서 실제 청구까지, 근거를 연결하는 실험</p><h2 id="pass-title">같은 사고인데,<br>같은 답일까요?</h2><p>AI가 언급한 보험사를 고르고 실제 상황을 바꿔 보세요. 같은 회사 이름이 청구 질문에 남았는지, 보험사의 공식 설명은 어떤 조건을 말하는지 한눈에 확인합니다.</p></div>
+  <div class="pass-controls"><label for="pass-company">보험사</label><select id="pass-company"><option>자료 불러오는 중…</option></select><div class="pass-tabs" role="group" aria-label="사고 상황"><button data-pass="delay" aria-pressed="true">항공편 지연</button><button data-pass="luggage" aria-pressed="false">수하물</button><button data-pass="hospital" aria-pressed="false">현지 진료</button></div><p id="pass-load" role="status">저장본을 불러오는 중입니다.</p><button type="button" class="pass-retry" id="pass-retry">공개 데이터 저장본 다시 불러오기</button></div></div>
+  <div class="pass-board" id="pass-board" aria-live="polite"><p>공개 데이터 준비 중입니다. <a href="https://www.genrank.com/ko-kr/c/services-financial-insurance">원문 보기</a></p></div>
+  <div id="pass-detail" class="pass-detail" aria-live="polite"></div>
+  <div class="pass-compare" id="pass-compare"></div>
+  <div class="pass-footer"><a href="#rehearsal" id="pass-train" class="pass-cta">내 상황 리허설 시작 →</a><button id="pass-save" type="button">확인 카드 내려받기</button></div>
+  <p class="pass-note" id="pass-status" aria-live="polite"></p><p class="pass-note">출처: GenRank.com · 보험사 공식 상품/청구 안내 · 손해보험협회. 실제 가입 계약의 특약과 조건은 직접 확인해야 합니다. 보험사·보장 추천이나 순위는 제공하지 않습니다.</p>
+ </div>
+</section>

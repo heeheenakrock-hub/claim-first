@@ -1,0 +1,46 @@
+(function(root){
+'use strict';
+const OFFICIAL={
+'samsung-fire':{name:'삼성화재',host:'samsungfire.com',url:'https://direct.samsungfire.com/mall/PP030701_001.html?ver=494',type:'공식 상품 안내',delay:'입력 항공편의 2시간 이상 지연에 적용되는 지수형 특별약관을 안내합니다. 국내·해외 출국 유형과 제외 노선 확인이 필요합니다.',luggage:'휴대품 손해는 단순 분실을 제외하며, 별도 수하물 지연·손실 특약에 6시간 이상 지연 조건을 안내합니다.',hospital:'해외 의료비 실손 특약 및 24시간 한국어 의료·청구 도움 서비스를 안내합니다.'},
+'db-insurance':{name:'DB손해보험',host:'directdb.co.kr',url:'https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?pdcDvcd=g_ov_trvl&searchPdcCd=10543&searchPdcTrtHistCd=00',type:'공식 상품 및 청구 안내',delay:'항공편의 4시간 이상 지연 등 일정 조건에서 보상하는 특별약관 안내가 있습니다. 실제 비용과 대체 수단 요건을 확인해야 합니다.',luggage:'휴대품 도난·파손과 수하물 손실 또는 6시간 도착 지연은 별도 담보입니다. 항공사 신고 확인 등의 증빙이 안내됩니다.',hospital:'해외 의료기관 치료 관련 의료비 특약과 사고별 진료 기록·영수증 등 청구 서류를 안내합니다.'},
+'kb-insurance':{name:'KB손보',host:'kbinsure.co.kr',url:'https://www.kbinsure.co.kr/CG205020007.ec',type:'공식 청구 필요서류 안내',delay:'결항 항공편·일시·시간과 추가 숙박·식사 비용에 대한 자료를 항공사 등에서 확보할 수 있도록 안내합니다. 지급 여부는 계약 확인이 필요합니다.',luggage:'해외여행 중 휴대품 도난 관련 청구 서류를 안내하며 단순 분실은 제외합니다. 수하물 특약과는 별도로 확인하세요.',hospital:'진단명·질병분류코드를 담은 의료 기록 등 사고별 추가 서류를 안내합니다.'},
+'kakaopay-insurance':{name:'카카오페이손해보험',host:'kakaopayinscorp.co.kr',url:'https://kakaopayinscorp.co.kr/products/FAA001?NaPm=ct%3Dlrn8y19c%7Cci%3D0yO0000aQ-LzxiYuIvkt%7Ctr%3Dbrnd%7Chk%3D41eb236a4dff7d33d07e767ca0510c725c4a81c7',type:'공식 상품 안내',delay:'출발·도착 항공편 지연에 관한 보장을 안내합니다. 지급 시간 기준·특약·증빙은 이 소개만으로 확정할 수 없습니다.',luggage:'소지품 파손·도난 상황을 소개합니다. 수하물 지연과 단순 분실 보장은 가입 약관에서 별도로 확인해야 합니다.',hospital:'해외 여행 중 진료가 필요한 상황을 상품 안내에 소개합니다. 의료기관·실손·청구서류 조건은 가입 약관으로 확인하세요.'}
+};
+const SCENES={delay:{label:'항공편 지연',question:'내 항공편이 늦어지면 몇 시간부터, 어떤 특약으로, 어떤 비용·자료가 필요한가요?'},luggage:{label:'수하물',question:'수하물 지연·손실과 휴대품 도난·단순 분실은 각각 어떤 특약인가요? 항공사에서 받아야 할 기록은 무엇인가요?'},hospital:{label:'현지 진료',question:'해외 의료비의 담보와 한도, 제외 조건, 현지에서 받을 진료 기록과 연락 방법은 무엇인가요?'}};
+const hostMatch=(d,h)=>String(d).toLowerCase().replace(/\.$/,'')===h||String(d).toLowerCase().replace(/\.$/,'').endsWith('.'+h);
+function inspect(s,k,id,scene){
+ const c=s?.insurers?.find(x=>x.id===id),official=OFFICIAL[id];if(!c)return null;
+ const e=root.ClaimRehearsal?.evidence(s,'travel',c.name);if(!e||!e.total)return null;
+ const p=e.pairs.map(x=>({...x,officialTravel:official?x.left.filter(d=>hostMatch(d,official.host)):[],officialClaim:official?x.right.filter(d=>hostMatch(d,official.host)):[]}));
+ const named=p.filter(x=>x.from),claims=k?.claims?.rows?.find(r=>r.knia_name===c.knia_name);
+ return {e,c,p,official,scene:SCENES[scene],named:named.length,retained:named.filter(x=>x.to).length,officialNamed:named.filter(x=>x.officialTravel.length).length,officialClaimNamed:named.filter(x=>x.to&&x.officialClaim.length).length,disclosure:!!claims,travelSpecific:false};
+}
+root.ClaimPassport={inspect,OFFICIAL,SCENES,hostMatch};
+if(typeof document==='undefined')return;
+const $=x=>document.getElementById(x), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let snapshot=root.GENRANK_SNAPSHOT,k=root.KNIA_DISCLOSURE,scene='delay',company='kakaopay-insurance',model='',current=null;
+const state=t=>$('pass-load').textContent=t;
+function render(){
+ const d=current=inspect(snapshot,k,company,scene),board=$('pass-board');
+ if(!d){board.innerHTML='<p><strong>비교 가능한 자료가 없습니다.</strong><br>질문 원문에서 직접 확인하거나 저장본을 다시 불러와 주세요.</p>';$('pass-detail').innerHTML='';$('pass-compare').innerHTML='';$('pass-save').disabled=true;return;}
+ $('pass-save').disabled=false;
+ board.innerHTML='<div class="pass-metrics"><div><strong>'+d.named+'/'+d.e.total+'</strong><small>여행 추천에서 이름 등장</small></div><div class="warning"><strong>'+d.retained+'/'+d.named+'</strong><small>그중 청구 질문에도 등장</small></div><div><strong>'+(d.official?d.officialNamed+'/'+d.named:'—')+'</strong><small>추천 응답에 해당 회사 도메인 표시</small></div></div><div class="pass-models">'+d.p.map(p=>'<button class="pass-model '+(p.from&&!p.to?'gap':'')+'" data-model="'+esc(p.model)+'" aria-pressed="'+(p.model===model)+'">'+esc(p.label)+'<span>'+(p.from?(p.to?'등장 → 등장':'등장 → 없음'):(p.to?'없음 → 등장':'없음 → 없음'))+'</span></button>').join('')+'</div>';
+ board.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>{model=b.dataset.model;render();$('pass-board').querySelector('[aria-pressed=true]')?.focus();});
+ const p=d.p.find(x=>x.model===model);
+ $('pass-detail').innerHTML=p?'<p><b>'+esc(p.label)+'</b> 공개 인용 도메인</p><p>추천: '+esc(p.left.join(', ')||'공개 목록 없음')+'<br>청구: '+esc(p.right.join(', ')||'공개 목록 없음')+'</p><p>동일 회사 도메인 표시: '+(d.official?esc(p.officialTravel.join(', ')||'추천 없음')+' / '+esc(p.officialClaim.join(', ')||'청구 없음'):'확인된 회사 도메인 목록 없음')+'</p>':'<p>AI 이름을 눌러 당시 공개 인용 도메인을 각각 확인할 수 있어요. 도메인 표시가 해당 회사·상품에 관한 특정 문장이나 보장 근거를 입증하는 것은 아닙니다.</p>';
+ $('pass-detail').innerHTML+='<p><a href="'+esc(d.e.q.genrank_url)+'">GenRank 여행 추천 원문 ↗</a> · <a href="'+esc(d.e.claim.genrank_url)+'">청구 질문 원문 ↗</a> · '+esc(d.e.q.week_start)+'</p>';
+ const contrast=scene==='delay'?'같은 ‘항공편 지연’도 삼성화재의 지수형 2시간 안내와 DB의 4시간 등 요건은 서로 다른 특약입니다. 단순 시간만 비교해 어느 쪽이 유리하다고 판단하지 마세요.':scene==='luggage'?'단순 휴대품 분실과 항공사 수하물 사고를 구분해야 합니다. 삼성화재·DB 공식 안내에는 별도 수하물 담보가 있습니다.':'공시의 회사 전체 평균 지급기간은 내 해외 의료비 보장이나 특정 청구의 지급일을 말하지 않습니다.';
+ const extra=scene==='delay'||scene==='luggage'?'<a href="'+esc(OFFICIAL['samsung-fire'].url)+'">삼성화재 안내</a> · <a href="'+esc(OFFICIAL['db-insurance'].url)+'">DB손해보험 안내</a>':'<a href="'+esc(OFFICIAL['kb-insurance'].url)+'">KB 청구 서류 안내</a>';
+ $('pass-compare').innerHTML='<article><p class="pass-caption">01 · '+esc(d.scene.label)+'에 대한 공식 자료</p><h3>'+esc(d.c.name)+'</h3><p>'+(d.official?esc(d.official[scene]):'이 서비스가 검증해 수록한 여행 상품 안내는 아직 없습니다. 보험사 공식 약관을 직접 확인하세요.')+'</p>'+(d.official?'<a href="'+esc(d.official.url)+'">'+esc(d.official.type)+' ↗</a>':'')+'<p class="pass-caption">원문 확인 2026-12-30 · 가입 조건은 별도 확인</p></article><article><p class="pass-caption">02 · 실제 계약에서 놓치기 쉬운 조건</p><h3>확인 질문 하나 더</h3><p>'+esc(d.scene.question)+'</p><p>'+esc(contrast)+'</p>'+extra+'<p>손해보험협회 '+(d.disclosure?'회사 단위 공시 매칭 있음':'회사 매칭 자료 없음')+'. 여행보험 단일 상품 수치는 이 자료에 없습니다.</p><a href="https://consumer.knia.or.kr/m/disclosure/item/07.do">협회 공시 원문 ↗</a></article>';
+}
+function populate(){const box=$('pass-company');const eligible=(snapshot?.insurers||[]).filter(c=>snapshot.questions?.find(q=>q.id==='travel')?.ai_answers?.some(a=>a.brands?.includes(c.name)));box.innerHTML=eligible.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join('');if(!eligible.some(c=>c.id===company))company=eligible[0]?.id||'';box.value=company;render();}
+async function reload(){
+ state('저장된 공개 데이터 파일을 확인 중…'); $('pass-retry').disabled=true;let slow=setTimeout(()=>state('응답이 느립니다. 기존 저장본으로 계속 이용할 수 있어요.'),850),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6500);
+ try{const res=await fetch('data/genrank_snapshot.json',{cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('http');const next=await res.json();if(!Array.isArray(next.questions)||!next.questions.length||!Array.isArray(next.insurers)||!next.insurers.length){state('데이터 파일에 비교할 항목이 없어요. 이전 저장본 유지.');return;}if(!next.questions.find(q=>q.id==='travel')?.ai_answers?.length||!next.questions.find(q=>q.id==='claim')?.ai_answers?.length){state('비교 질문 데이터가 비어 있어 이전 저장본을 유지합니다.');return;}snapshot=next;state('공개 API 저장본 확인 완료 · '+next.meta.week_start+' 측정 (실시간 API 호출 아님)');populate();}
+ catch(err){state('데이터 파일을 불러오지 못했어요. '+(snapshot?'기존 저장본으로 표시합니다.':'원문 링크를 이용해 주세요.'));}
+ finally{clearTimeout(slow);clearTimeout(timeout);$('pass-retry').disabled=false}
+}
+function cardText(){const d=current;if(!d)return '';return ['출국 전 확인 카드 · '+d.c.name,'상황: '+d.scene.label,'GenRank.com '+d.e.q.week_start+' 측정','여행 질문에서 등장 '+d.named+'/'+d.e.total+' · 해당 응답의 청구 질문 등장 '+d.retained+'/'+d.named,'회사 공식 도메인 표시 '+(d.official?d.officialNamed+'/'+d.named:'미분석')+' (문서 근거 또는 보장 확인 아님)','질문: '+d.scene.question,d.official?'공식 안내: '+d.official.url:'공식 약관 직접 확인 필요','GenRank 여행: '+d.e.q.genrank_url,'GenRank 청구: '+d.e.claim.genrank_url,'여행보험 개별상품 공시 없음 · 약관과 보험사 답변으로 확인'].join('\n')}
+function init(){if(!$('passport'))return;document.querySelectorAll('[data-pass]').forEach(b=>b.onclick=()=>{scene=b.dataset.pass;document.querySelectorAll('[data-pass]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});$('pass-company').onchange=()=>{company=$('pass-company').value;model='';render()};$('pass-retry').onclick=reload;$('pass-train').onclick=()=>{const select=$('lab-company');if(select&&Array.from(select.options).some(o=>o.value===company)){select.value=company;select.dispatchEvent(new Event('change'));}document.querySelector('[data-incident="'+scene+'"]')?.click()};$('pass-save').onclick=()=>{const blob=new Blob([cardText()],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='출국전_근거확인카드.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),3000);$('pass-status').textContent='선택한 상황과 원문 링크를 확인 카드에 담았어요.'};populate();if(snapshot)state('GenRank.com API 저장본 · '+snapshot.meta.week_start+' 측정');else reload();}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):init();
+})(typeof window==='undefined'?globalThis:window);

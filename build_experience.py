@@ -17,6 +17,7 @@ lost=sum(name in left[m] and name not in right[m] for m in pairs)
 dots=lambda n:''.join('<i></i>' if i<n else '<i class="off"></i>' for i in range(len(pairs)))
 values={
  'CSS':(base/'experience.css').read_text(),'JS':(base/'experience.js').read_text(),
+ 'PASSPORT_CSS':(base/'passport.css').read_text(),'PASSPORT_HTML':(base/'passport.html.part').read_text(),'PASSPORT_JS':(base/'passport.js').read_text(),
  'REHEARSAL_CSS':(base/'rehearsal.css').read_text(),'REHEARSAL_HTML':(base/'rehearsal.html.part').read_text(),'REHEARSAL_JS':(base/'rehearsal.js').read_text(),
  'WEEK':e(s['meta']['week_start']),'BASIS':e(k['claims']['basis_label']),'EXAMPLE_NAME':name,
  'FROM':v1,'TO':v2,'TOTAL':len(pairs),'LOST':lost,'DOTS_FROM':dots(v1),'DOTS_TO':dots(v2),

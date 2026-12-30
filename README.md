@@ -1,3 +1,36 @@
+# 청구부터 묻는다 v6 · 출국 전 근거 확인 카드
+
+**[실행](https://heeheenakrock-hub.github.io/claim-first/index.html#passport) · [모바일 실행](https://heeheenakrock-hub.github.io/claim-first/mobile-preview.html)**
+
+## 무엇이 새로 달라졌나요?
+동일한 AI 모델의 추천과 청구 질문을 짝지어 비교하고, **해당 회사의 공식 도메인이 공개 인용 목록에 있는지** 추가 대조합니다. 실제 보험사의 상품·청구 안내를 연결해 이용자가 계약에 관해 직접 확인할 질문을 만듭니다. 공시 범위도 구분합니다. 이름이나 의료정보를 입력하지 않습니다.
+
+- 카카오페이손해보험: 여행 추천 등장 6/6 → 같은 응답의 청구 질문 등장 1/6 → 여행 추천에 공식 회사 도메인 표시 2/6. 이름 등장과 공식 도메인을 인용하는 것은 별개입니다.
+- DB손해보험: 여행 추천 등장 2/6 → 해당 응답 중 청구 질문 등장 1/2 → 해당 여행 응답에 회사 공식 도메인 표시 0/2.
+- 삼성화재의 지수형 항공 지연 조건 2시간 안내와 DB손해보험의 4시간 등 요건은 **서로 다른 특약 및 조건**입니다. 시간만으로 우열 판단할 수 없다는 실제 사례를 연결합니다.
+- 6개 보험사 × 3가지 사건(항공편 지연, 수하물, 현지 진료) = 18개 조합. 4개 보험사는 공식 상품 또는 청구 안내를 검증해 연결했으며, 나머지는 미확인으로 표시합니다.
+- 클릭형 증거 카드 → AI별 인용 도메인 → 공식 안내 → 질문 다운로드 → 1분 리허설로 연결. 공식 도메인 표시 여부는 특정 문장·문서 및 계약 적용 여부의 증거가 아닙니다.
+
+**실제 출처:** GenRank.com 공개 API 저장본(측정 2026-12-20, 실제 호출 2026-12-26) 및 질문별 원문. 보험사 공식 안내 2026-12-30 확인: [삼성화재](https://direct.samsungfire.com/mall/PP030701_001.html?ver=494), [DB손해보험](https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?pdcDvcd=g_ov_trvl&searchPdcCd=10543&searchPdcTrtHistCd=00), [KB손해보험 청구 안내](https://www.kbinsure.co.kr/CG205020007.ec), [카카오페이손해보험](https://kakaopayinscorp.co.kr/products/FAA001), [손해보험협회 공시](https://consumer.knia.or.kr/m/disclosure/item/07.do). 회사 단위 공시를 여행상품 단위 수치로 해석하지 않습니다. 실시간 API 호출을 주장하지 않고 데이터 파일 재요청, 로딩·느림·실패·빈 데이터 및 저장본 대체 상태를 표시합니다.
+
+## 직접 실행한 모바일 좁은 화면 증빙
+390×844px iframe, 실제 브라우저 렌더링·가로 넘침 없음(콘텐츠 375px / 스크롤 폭 375px). 실기기 자체는 아님. 회사/사고/AI 모델 전환, 원문 연동, 데이터 재시도, 수하물 리허설 3개 질문 → 미확인 2개 결과까지 검증했습니다.
+
+![390px 브라우저 근거 카드](mobile-evidence.jpg)
+![390px 브라우저 리허설 결과](mobile-rehearsal.jpg)
+
+## 재현
+```
+python build_experience.py
+node test_passport.js
+node test_rehearsal.js
+node test_experience.js
+python scripts/verify.py
+```
+18개 조합 및 공식 도메인 정확 일치, 동일 주 조건·빈 데이터 테스트, 기존 800개 정적 검사 통과. 실제 네트워크 오류는 별도 분기 처리, 저장본 재로드 버튼으로 화면상 성공 검증.
+
+---
+
 # 청구부터 묻는다 v5 · 출국 전 청구 리허설 (CLAIM FIRST)
 > **[실제 서비스 열기](https://heeheenakrock-hub.github.io/claim-first/index.html#rehearsal)** · **[390×844 반응형 실행 화면](https://heeheenakrock-hub.github.io/claim-first/mobile-preview.html)**
 

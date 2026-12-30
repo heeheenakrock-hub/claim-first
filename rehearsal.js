@@ -58,7 +58,7 @@ function trainingEvidence(){
  const c=selectedCompany()||(snap.insurers||[]).find(i=>i.id===initialCompany),e=evidence(snap,'travel',c?.name),a=across(snap);
  if(!e){$('research-detail').textContent='현재 비교 가능한 질문·청구 데이터가 없어요. 원문을 직접 확인할 수 있습니다.';$('lab-data-question').textContent=evidenceQuestion(e,c?.name);return}
  $('lab-data-question').textContent=evidenceQuestion(e,c?.name);
- $('rehearsal-data').textContent=c&&e.companyFrom>0?c.name+'이(가) 여행보험 질문에서 나온 '+e.companyFrom+'개 응답 중 '+e.companyLost+'개는 청구 질문에 이름이 없었어요.':'여행보험 질문의 분석 대상 보험사 등장 '+e.mentions+'건 중 '+e.lost+'건은 같은 AI의 청구 질문에 이름이 없었어요.';
+ $('rehearsal-data').textContent=c&&e.companyFrom>0?(e.companyLost===0?c.name+' 관련 여행보험 응답 '+e.companyFrom+'개 모두 대응하는 청구 질문에도 보험사 이름이 나왔어요.':c.name+' 관련 여행보험 응답 '+e.companyFrom+'개 중 '+e.companyLost+'개는 대응하는 청구 질문에 보험사 이름이 없었어요.'):'여행보험 질문의 분석 대상 보험사 등장 '+e.mentions+'건 중 '+e.lost+'건은 같은 AI의 청구 질문에 이름이 없었어요.';
  $('research-detail').innerHTML='<p>여행 질문과 청구 질문을 같은 주·같은 AI별로 짝지으면, 양쪽 모두 인용 도메인이 있는 '+e.sourcePairs+'개 짝 중 <b>'+e.zeroSource+'개는 서로 겹치는 인용 도메인이 없었습니다.</b> 전체 6개 구매·신뢰 질문과 청구 질문의 비교에서는 '+a.sourcePairs+'개 짝 중 '+a.zeroSource+'개가 겹치는 도메인이 없었고, 추적 대상 보험사 이름 등장 '+a.mentions+'건 중 '+a.lost+'건이 청구 질문에서 빠졌습니다.</p><p>이 수치는 실제 상품 보장 유무가 아닌 공개 답변의 출처와 이름 변화예요. 여기서 인용은 공개 목록에 표시된 도메인만 세며, 동일 도메인도 동일 문서라는 뜻은 아닙니다. 한 모델에서 여러 브랜드가 등장하므로 이름 등장 건수는 사람·답변 수와 다릅니다.</p><ul>'+e.pairs.map(p=>'<li><b>'+esc(p.label)+'</b> · 여행 '+p.left.length+'개 / 청구 '+p.right.length+'개 / 공통 '+p.shared.length+'개'+(p.shared.length?' ('+p.shared.map(esc).join(', ')+')':'')+'</li>').join('')+'</ul><p class="lab-source">출처: GenRank.com · '+esc(e.q.week_start)+' · <a href="'+safeURL(e.q.genrank_url)+'">여행보험 질문 원문</a> · <a href="'+safeURL(e.claim.genrank_url)+'">청구 질문 원문</a></p>';
 }
 function setInitial(){
@@ -78,7 +78,7 @@ function showStep(){
  trainingEvidence();
  $('lab-question').focus({preventScroll:true});
 }
-function answer(v){rec.answers[step]=v;persist();if(step<2){step++;showStep();}else showComplete();}
+function answer(v){rec.answers[step]=v;persist();if(step<2){step++;showStep();status((step+1)+'번째 확인 질문이에요.');}else{showComplete();status('세 질문을 검토했어요. 남은 확인 항목을 살펴보세요.');}}
 function showComplete(){
  const p=plan(rec.incident,rec.answers);
  $('rehearsal-select').hidden=true;$('rehearsal-card').hidden=true;$('rehearsal-complete').hidden=false;
@@ -95,7 +95,7 @@ function requestText(){
  return ['여행보험 가입 전 확인 질문',INCIDENTS[rec.incident].title,(c?.name||'보험사 미선택')+' 담당자님께','출국 전에 고려 중인 상품의 약관 기준으로 아래 사항을 확인하고 싶습니다.',...(p.pending.length?p.pending.map((s,i)=>(i+1)+'. '+s.question):['현재 미확인 질문이 없습니다.']), '', '추가 확인: '+evidenceQuestion(e,c?.name),'답변 가능한 공식 채널 또는 관련 약관 조항을 알려주세요.', ...(e?['','참고: GenRank.com '+e.q.week_start+' 질문 원문','여행: '+e.q.genrank_url,'청구: '+e.claim.genrank_url]:[])].join('\n');
 }
 async function copy(){try{await navigator.clipboard.writeText(requestText());status('미확인 질문을 복사했어요. 공식 상담 채널에서 확인해 주세요.')}catch(e){status('복사 권한이 없어 문의문 내려받기를 이용해 주세요.');}}
-function download(){const u=URL.createObjectURL(new Blob([requestText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='여행보험_출국전_확인질문.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);status('미확인 질문을 내려받았어요.');}
+function download(){const u=URL.createObjectURL(new Blob([requestText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='여행보험_출국전_확인질문.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);status('다운로드를 요청했어요. 브라우저 다운로드 목록에서 파일을 확인해 주세요.');}
 function init(){
  const choice=$('lab-company');
  if(!snap?.insurers?.length){$('lab-data-state').textContent='측정 자료를 열 수 없음 · 리허설은 계속 이용 가능합니다.'}
@@ -103,7 +103,7 @@ function init(){
  if(rec?.company&&!Array.from(choice.options).some(o=>o.value===rec.company))rec.company='';
  if(rec)persist();
  document.querySelectorAll('[data-incident]').forEach(b=>b.onclick=()=>start(b.dataset.incident));
- $('resume-trial').onclick=()=>showComplete();$('lab-restart').onclick=()=>setInitial();$('lab-reset').onclick=()=>{rec=null;step=0;persist();setInitial();status('저장한 리허설을 지웠어요.');};
+ $('resume-trial').onclick=()=>{showComplete();status('저장한 확인 상태를 불러왔어요.');};$('lab-restart').onclick=()=>setInitial();$('lab-reset').onclick=()=>{rec=null;step=0;persist();setInitial();status('저장한 리허설을 지웠어요.');};
  $('lab-back').onclick=()=>{if(step>0){step--;showStep();}};
  $('lab-yes').onclick=()=>answer('yes');$('lab-no').onclick=()=>answer('unknown');
  $('lab-edit').onclick=()=>{step=0;showStep();};$('lab-new').onclick=setInitial;$('lab-copy').onclick=copy;$('lab-download').onclick=download;
