@@ -1,0 +1,11 @@
+const assert=require('assert'), fs=require('fs');
+require('./v8.js');const {matrix,calendar,dayBefore,companies}=global.ClaimPassportV8;
+const s=JSON.parse(fs.readFileSync('data/genrank_snapshot.json'));
+const kakao=matrix(s,'kakao');assert.deepEqual([kakao.n,kakao.travelName,kakao.travelOfficial,kakao.claimName,kakao.claimOfficial,kakao.unbacked,kakao.officialCarry],[6,6,2,1,0,4,0]);assert.equal(kakao.week,'2026-12-20');assert(kakao.api);assert(kakao.fetched);assert(kakao.travelURL.includes('general-5'));assert(kakao.claimURL.includes('general-3'));assert(kakao.rows.find(x=>x.id==='chatgpt').travel.officialDomains.includes('kakaopayinscorp.co.kr'));assert.deepEqual(kakao.rows.find(x=>x.id==='naver_aitab').claim.matchedNames,['카카오페이손해보험']);
+for(const k of Object.keys(companies)){const x=matrix(s,k);assert.equal(x.n,6);assert.equal(x.rows.length,6);assert.equal(x.unbacked,x.rows.filter(r=>r.travel.name&&!r.travel.official).length);assert.equal(x.officialCarry,x.rows.filter(r=>r.travel.official&&r.claim.official).length);assert(x.rows.every(r=>typeof r.travel.name==='boolean'&&typeof r.claim.official==='boolean'));assert(companies[k].url.startsWith('https://'));}
+const partial=structuredClone(s);partial.questions.find(q=>q.id==='claim').ai_answers[0].citations=[];assert.equal(matrix(partial,'kakao').n,5);
+const wrong=structuredClone(s);wrong.questions.find(q=>q.id==='claim').week_start='2026-01-01';assert.equal(matrix(wrong,'kakao'),null);
+const empty=structuredClone(s);empty.questions.find(q=>q.id==='claim').ai_answers=[];assert.equal(matrix(empty,'kakao'),null);
+assert.equal(matrix({},'kakao'),null);assert.equal(matrix(null,'kakao'),null);assert.equal(matrix(s,'other'),null);
+const alias=matrix(s,'kb');assert(alias.rows.some(r=>r.travel.matchedNames.includes('KB손보')));assert.equal(dayBefore('2027-01-01'),'20261231');assert.equal(dayBefore('2027-03-01'),'20270228');assert.equal(dayBefore('2027-02-31'),null);assert.equal(calendar('x'),'');assert(calendar('2027-01-10').includes('DTSTART;VALUE=DATE:20270109'));assert(calendar('2027-01-10').endsWith('END:VCALENDAR\r\n'));assert(!calendar('2027-01-10').includes('http'));
+console.log('PASS v8: four-company/six-model exact brand and official domain evidence, mismatched week/partial/empty safeguards, alias matching, calendar date rollover and invalid date.');

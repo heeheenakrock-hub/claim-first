@@ -1,40 +1,38 @@
-# 청구부터 묻는다 v7 — 여행 사고 준비 카드
+# 청구부터 묻는다 v8 — AI 출처 여권과 여행 사고 준비
 
-[실제 서비스](https://heeheenakrock-hub.github.io/claim-first/index.html) · [390px 좁은 화면 실제 앱](https://heeheenakrock-hub.github.io/claim-first/mobile-preview.html)
+**로컬 검토본 · 공개 배포 및 재제출 전 최종 승인 필요.** 이전 v7 파일은 별도 보존합니다.
 
-## 누구에게, 언제 필요한가
-내일 해외 출국하는 사람이 보험을 들었더라도 실제 사고에서 어떤 자료를 받아야 하는지 몰라 놓치는 순간. 순위나 광고 분석을 읽는 대신 첫 화면에서 걱정되는 사고를 탭합니다. 항공편 지연, 해외 진료, 수하물 사고 중 하나를 누르면 바로 3개 확인할 항목과 구체적인 보험사 문의문이 생성됩니다. 확인할 때마다 이 기기에 자동 저장되고 다시 열면 이어서 확인할 수 있습니다. 파일 저장과 복사 기능은 계정이나 개인정보 없이 사용할 수 있습니다.
+## 어떤 문제를 새로 해결하는가?
+보험을 추천하는 AI가 보험사 이름을 언급했다고 해서 그 회사의 공식 안내를 인용한 것은 아닙니다. 사고가 실제로 생기면 추천 순위가 아니라 약관과 증빙을 찾아야 합니다. v8의 첫 화면에서 보험사 한 곳을 선택하면 같은 측정 주의 6개 AI에서 이름을 표시한 모델과 공식 도메인을 인용한 모델을 즉시 대조합니다. AI별 두 질문의 표시 상태를 누르면 실제 API 저장본의 브랜드 표기 및 전체 인용 도메인을 확인하고 공식 질문과 보험사의 확인 자료로 이동합니다.
 
-## 공개 인용 경로에서 발견한 것
-2026-12-20 같은 측정 주, 동일 모델 ID의 여행보험 추천 질문과 일반 보험금 청구 질문을 짝지었습니다. 인용 도메인의 정확 일치 교집합을 실측했습니다.
+## 실제 데이터로 발견한 차이
+측정 주: 2026-12-20 (2026-52), 수집 시각: 2026-12-26 11:44 KST. 공개 GenRank API v2 저장본을 사용합니다. 최신 주 자료를 새로 가져온 것은 아닙니다.
 
-- 6개 모델 중 4개는 두 질문 사이 공통 인용 도메인이 하나도 없었습니다.
-- 나머지 두 모델에서 공통인 도메인은 blog.naver.com과 youtube.com뿐입니다. 두 질문 모두에서 동일 보험사 공식 도메인이 재등장한 사례는 없음.
-- 보험사를 선택하면 공개 인용 목록에서 해당 회사 도메인이 두 문맥에 등장한 개수와 연속성을 별도로 계산합니다. 예: 카카오페이손해보험 공식 도메인은 여행 추천 2/6, 일반 청구 0/6, 양쪽 0/6. 실제 상품 안내로 연결하고 선택한 사고의 계약 질문·필요자료를 작성하는 이유입니다. 브랜드 순위나 언급률을 다시 보여주는 기능이 아닙니다.
-- 인용 도메인 일치 여부는 같은 문서, 지급 가능성 또는 정답의 증거가 아닙니다. 질문 범위가 서로 다릅니다. 계약에 대한 판단을 내리지 않습니다. 사용자가 공식 자료와 답변으로 직접 확인합니다.
-- [여행보험 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5) · [일반 보험금 청구 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3) · [보험 카테고리](https://www.genrank.com/ko-kr/c/services-financial-insurance)
-- 공식 자료에는 [삼성화재](https://direct.samsungfire.com/mall/PP030701_001.html?ver=494), [DB손해보험](https://www.directdb.co.kr/gnrl/prd/trvl/ovse/custInfoView.do?pdcDvcd=g_ov_trvl&searchPdcCd=10543&searchPdcTrtHistCd=00), [KB손해보험](https://www.kbinsure.co.kr/CG205020007.ec), [카카오페이손해보험](https://kakaopayinscorp.co.kr/products/FAA001) 공식 상품 또는 청구 안내를 연결합니다(자료 확인 2026-12-30). 특약별 보장 조건은 서로 다름.
+| 회사 | 여행 추천 질문 이름 표시 | 여행 추천 질문 공식 도메인 | 두 조건을 모두 충족한 AI | 일반 청구 질문 이름 표시 | 일반 청구 질문 공식 도메인 |
+|---|---:|---:|---:|---:|---:|
+| 카카오페이손해보험 | 6/6 | 2/6 | 2/6 | 1/6 | 0/6 |
+| 삼성화재 | 1/6 | 1/6 | 0/6 | 4/6 | 0/6 |
+| DB손해보험 | 2/6 | 2/6 | 0/6 | 3/6 | 0/6 |
+| KB손해보험 | 1/6 | 0/6 | 0/6 | 4/6 | 0/6 |
 
-## 모바일 UX
-첫 화면은 제목, 사고 선택 세 줄, 이어서 확인 버튼(저장 카드가 있을 때)만 놓습니다. 44px 이상 터치 영역, 명확한 선택, 텍스트 색상 대비, 키보드 초점, 진행률, 실패·빈 결과·느린 응답의 실제 화면 상태를 적용합니다. 초회 시작에 가입이나 보험사 선택을 요구하지 않습니다. 390px 실제 렌더링 iframe은 위 링크에서 사용할 수 있습니다.
+**특히 DB손해보험은 이름을 표시한 AI 2개(Claude, Gemini)와 DB 공식 도메인을 인용한 AI 2개(ChatGPT, 구글 AI 개요)가 한 개도 겹치지 않습니다.** 카카오페이손해보험은 추천 질문에서 이름 표시 6개 중 공식 도메인 인용과 함께 표시된 것은 2개에 불과합니다. 이는 지급 가능성·회사 신뢰도·실제 제품 품질을 뜻하지 않습니다. 두 질문의 범위 자체도 다르며, 인용 도메인이 이름의 직접 근거인지 여부는 단정하지 않습니다.
 
-## API와 실행
-데이터 출처: GenRank.com. 실제 API v2 응답을 2026-12-26 받아 저장한 파일을 사용합니다. 브라우저에서 API 키를 호출하지 않고 JSON 파일을 확인합니다. 아래 GET API 경로는 저장소의 `scripts/fetch_genrank.py`에서 사용하는 실제 경로이며, 모두 언어를 ko로 요청합니다.
+정확히 일치하는 회사명/약칭만 집계합니다(KB손보↔KB손해보험, DB손보↔DB손해보험). 공식 도메인은 v7에서 확인한 회사 URL의 호스트와 해당 호스트의 상위 공식 도메인 및 그 서브도메인만 인정합니다. DB는 directdb.co.kr 및 dbinsure.co.kr. 동일 측정 주에 두 질문 모두 인용·브랜드 정보가 있는 동일 모델만 비교하며 분모는 실제 비교 가능한 모델 수입니다. 비어 있는 자료, 측정 주 불일치, 다른 데이터는 수치 0으로 둔갑시키지 않습니다.
 
-Base: https://www.genrank.com/api/v2
+- [여행보험 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-5)
+- [일반 보험금 청구 질문 원문](https://www.genrank.com/ko-kr/q/financial-insurance-best-general-3)
+- [보험 카테고리](https://www.genrank.com/ko-kr/c/services-financial-insurance)
 
-- `/runs?language=ko&weeks=4`
-- `/categories/services-financial-insurance/questions?language=ko&limit=200`
-- `/questions/results?slugs=…&language=ko`
-- `/questions/{slug}/history?language=ko&weeks=4`
-- `/categories/services-financial-insurance/rankings?language=ko&limit=50`
-- `/categories/services-financial-insurance/history?language=ko&weeks=9&top=10`
-- `/categories/services-financial-insurance/citations?language=ko&limit=20&urls=0`
-- `/entities/search?q=…&language=ko&limit=5`, `/entities/{id}/overview?language=ko`
+## 사용자 여정
+1. 첫 화면 출처 여권에서 회사 선택 → AI별 이름·공식 출처 대조 → 회사 공식 안내에서 내 특약 확인.
+2. 실제 필요한 사고(비행기 지연, 해외 병원 진료, 수하물 사고)를 선택해 기존 v7 확인 항목과 보험사 문의문을 생성합니다. 공식 안내·체크리스트·복사·다운로드·저장 기능은 유지됩니다.
+3. 선택 사항인 출국일을 저장하면 이 기기에 저장된 준비 카드 진행률과 함께 다시 확인할 수 있습니다. 출국 전날 확인용 .ics 파일은 사용자가 기기에 다운받아 직접 달력에 등록합니다(자동 알림 등록/전송 없음).
+4. 데이터 파일 확인·지연·HTTP 오류/실패·비교 가능한 자료 없음 상태를 헤더 바로 아래에 표시합니다. 이전 내장 저장본의 실제 수집·측정 시점을 유지하고, 자료 없을 때도 공식 안내 및 준비 카드 진행이 가능합니다.
 
-`GENRANK_API_KEY`는 서버 환경변수로만 전달합니다. 스냅샷 갱신은 `python scripts/fetch_genrank.py`로 수행합니다. 지난 측정 주와 다르거나 인용 목록이 비어 있으면 비교를 계산하지 않으며, 화면은 기존 저장본의 실제 측정 주를 표시합니다. JSON 요청이 느리거나 실패하면 오류 문구와 기존 저장본을 보여 주고 재시도할 수 있습니다.
+## API와 구동
+데이터 출처: GenRank.com. data/genrank_snapshot.json 및 data/genrank_snapshot.js는 같은 실제 GenRank API v2 저장본입니다. 키는 클라이언트에 노출하지 않습니다. 기존 갱신 스크립트 scripts/fetch_genrank.py만 서버 환경변수 GENRANK_API_KEY로 호출합니다(이번 로컬 개선에서 새 호출/키 접근 없음). GET 경로, 스냅샷 및 기존 방식의 자세한 설명은 README-v6.md에 보존했습니다.
 
-로컬에서 실행: `python -m http.server 8080` 후 `http://localhost:8080/index.html`. `node test_v7.js`로 144개 사고·보험사·확인 조합, 동일 주 검증, 빈 데이터, 도메인 교집합과 파일 생성 데이터를 검증합니다. 다른 기존 질문/보험사별 원문 페이지와 상세 공시 화면은 `archive.html`에서 확인할 수 있습니다.
+로컬 검토: python -m http.server 8768 후 http://localhost:8768/index.html. node test_v8.js, node test_v7.js, python scripts/verify.py로 단위 및 정적 검증. Chromium 설치된 환경에서 서버 켜 둔 상태로 python scripts/test_v8_browser.py 실행.
+모바일 미리보기는 mobile-preview.html에서 실제 390px iframe으로 확인합니다. 이번 코드 변경은 Node 단위/정적 검증을 실행했습니다. 현재 작업 컨테이너의 /usr/bin/chromium 래퍼가 가리키는 실제 바이너리가 없어, 브라우저 실측·스크린샷 검증은 아직 하지 못했습니다. 기존 v6 스크린샷을 v8 결과로 표시하지 않습니다.
 
-## 주의
-보험 계약 또는 보험금 지급 판단·의료 조언이 아닙니다. 확인 결과·개인정보·보험증권을 서버에 수집하지 않습니다.
+금융 상품 추천 또는 지급 판단 및 의료 조언이 아닙니다. 사용자 이름, 증권, 카드나 출국일을 서버에 수집하지 않으며 보장·지급 여부는 약관 및 보험사 공식 답변을 확인합니다.
